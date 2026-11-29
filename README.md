@@ -69,8 +69,11 @@ All placeholders are styled in the warning color (`.placeholder` or `.placeholde
 - Risk levels: when exposure and impact differ, the site uses the higher level (same "choose the higher risk" rule as the AI Review Framework).
 - The "Will this use case be approved?" flowchart adds two questions before the risk matrix: approved tool with a work account, and the County's discouraged-uses list.
 - Focus outlines are 3px green as specified, except on dark-green sections, header and footer, where they are white so they stay visible.
-- Navbar color is #006842 (team revision), stored as `--nav` in css/style.css.
+- Navbar color is #006842 (team revision), stored as `--nav` in css/style.css. The menu shows in one row from 1200px wide; below that it's a hamburger menu.
+- The search bar only expands into the free space to the right of the menu (never over it), and on phones the hamburger menu stays visible while searching.
+- The "Where do I get started?" button uses the orange accent (`--warning`) at the team's request (`.btn-accent`). White text on it passes 4.5:1.
 - The AI Review Framework follows the team's reference layout (icon circles, grouped assessment box, one path per risk level). Its "Revisions" exit and "vendor update restarts at step 1" note are read from the source ("ask for revisions"; "a vendor updates an existing tool" is a Step 1 trigger).
+- The Key AI terms chart uses five extra layer colors (`--nest-1` to `--nest-5` in css/style.css) at the team's request; every label passes 4.5:1 contrast. Responsible AI is defined on Best Practices, under Responsible use.
 - Neural networks, LLMs, chatbots, agentic AI and responsible AI weren't defined in the sources, so they use general plain-language definitions.
 - The Copilot / ChatGPT / Claude comparison is general, not County-specific.
 - The prompt names the stylesheet both "style.css" and "styles.css". This uses css/style.css.

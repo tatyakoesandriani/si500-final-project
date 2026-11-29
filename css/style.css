@@ -18,6 +18,14 @@
   --border: #E6E6E6;      /* card and divider borders */
   --warning: #B45309;     /* ONLY for "avoid this" / risk content and placeholders */
 
+  /* Key AI terms nested chart only (team revision: extra colors so each layer is easy to tell apart).
+     Each layer: border/label color, resting fill, hover/open fill. Label text passes 4.5:1 on both fills. */
+  --nest-1-line: #006543; --nest-1-bg: #EAF3EE; --nest-1-hover: #D2E8DA;
+  --nest-2-line: #1F5F8B; --nest-2-bg: #E5EFF8; --nest-2-hover: #CDE0F1;
+  --nest-3-line: #6B4C9A; --nest-3-bg: #F2ECF8; --nest-3-hover: #E4D8F1;
+  --nest-4-line: #8A5300; --nest-4-bg: #FDF2DF; --nest-4-hover: #F8E1B8;
+  --nest-5-line: #0F6E66; --nest-5-bg: #E3F4F1; --nest-5-hover: #C8E8E2;
+
   --font: "Public Sans", Helvetica, Arial, sans-serif;
   --radius: 12px;
   --pill: 999px;
@@ -116,7 +124,7 @@ select:focus-visible,
 
 .site-header { background: var(--nav); color: var(--white); }
 .header-inner {
-  max-width: 1240px;
+  max-width: 1400px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -263,12 +271,13 @@ select:focus-visible,
 mark { background: var(--mint); color: var(--text); padding: 0 2px; border-radius: 3px; }
 
 /* Narrow header: the search starts as an icon and takes over the row while open */
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   .header-search input { width: 44px; padding: 8px 0 8px 40px; }
   .header-search input::placeholder { color: transparent; }
-  .header-inner.search-active .brand,
-  .header-inner.search-active .nav-toggle { display: none; }
-  .header-inner.search-active .header-search { flex: 1 1 auto; }
+  /* the hamburger menu stays visible while searching */
+  .header-inner.search-active .brand { display: none; }
+  .header-inner.search-active .header-search { flex: 1 1 0; min-width: 0; margin-left: 0; }
+  .header-inner.search-active .search-form { width: 100%; }
   .header-search.is-active input { width: 100%; padding-right: 14px; }
   .header-search.is-active input::placeholder { color: var(--text-muted); }
   .search-dropdown { left: 0; right: 0; width: auto; }
@@ -917,14 +926,6 @@ h3 { color: var(--green-deep); }
 
 /* ---------- AI Overview visuals ---------- */
 .nest-wrap { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: center; margin: 24px 0 40px; }
-.nest { border-radius: 18px; padding: 14px 14px 14px; border: 2px solid var(--green); }
-.nest a { text-decoration: none; color: var(--green-deep); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-.nest a:hover { text-decoration: underline; }
-.nest--1 { background: var(--white); }
-.nest--2 { background: var(--gray-bg); }
-.nest--3 { background: var(--white); }
-.nest--4 { background: var(--gray-bg); }
-.nest--5 { background: var(--mint); border-color: var(--green-deep); }
 .nest-caption { font-size: 15px; color: var(--text-muted); }
 .nest-side { display: grid; gap: 12px; }
 .nest-side .card { padding: 16px 20px; }
@@ -1169,18 +1170,17 @@ h3 { color: var(--green-deep); }
 }
 
 /* Header: everything in one row on wide screens */
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .nav-toggle { display: none; }
   .site-nav { order: 1; width: auto; display: block; }
   .site-nav ul { flex-direction: row; padding: 0; gap: 2px; }
   .brand { margin-right: 8px; }
-  .site-nav { margin-right: auto; }
 }
 
 /* Round 1 revision fixes */
 .nest-figure { margin: 0; }
 /* Keep logo, title and buttons on one row on phones */
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   .brand { flex: 1 1 0; min-width: 0; }
 }
 @media (max-width: 480px) {
@@ -1189,10 +1189,13 @@ h3 { color: var(--green-deep); }
   .nav-toggle, .search-toggle { padding: 6px 10px; }
 }
 /* Wide header: the search grows to the left over the menu instead of pushing it */
-@media (min-width: 1100px) {
-  .header-search { width: 120px; height: 44px; }
-  .header-search .search-form { position: absolute; right: 0; top: 0; z-index: 2; }
-  .header-search.is-active .search-form { box-shadow: 0 0 0 6px var(--nav); border-radius: var(--pill); }
+@media (min-width: 1200px) {
+  /* The search fills only the free space to the right of the menu, so it never covers "Contact and Help" */
+  .header-search { flex: 1 1 132px; min-width: 132px; display: flex; justify-content: flex-end; margin-left: 12px; }
+  .header-search .search-form { width: 132px; transition: width 0.25s ease; }
+  .header-search.is-active .search-form { width: 100%; max-width: 360px; }
+  .header-search input,
+  .header-search.is-active input { width: 100%; }
 }
 
 /* ---------- "How risky is my AI use?": definitions and use cases ---------- */
@@ -1280,3 +1283,104 @@ h4 { font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--green-dee
   .course-row { grid-auto-columns: minmax(250px, calc((100% - 32px) / 3.3)); }
 }
 .course-duration { background: var(--white); color: var(--warning); border: 1px dashed var(--warning); }
+
+/* ---------- Key AI terms: expandable nested chart ---------- */
+.nest-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.nest-hint { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 15px; font-weight: 700; color: var(--green-deep); }
+.nest-hint .material-symbols-rounded { color: var(--green); }
+.nest-all { min-height: 40px; padding: 6px 16px; font-size: 15px; }
+.nest {
+  --line: var(--nest-1-line); --bg: var(--nest-1-bg); --hover: var(--nest-1-hover);
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 6px 10px 10px;
+  transition: background-color 0.15s ease;
+}
+.nest .nest { margin-top: 6px; }
+.nest--2 { --line: var(--nest-2-line); --bg: var(--nest-2-bg); --hover: var(--nest-2-hover); }
+.nest--3 { --line: var(--nest-3-line); --bg: var(--nest-3-bg); --hover: var(--nest-3-hover); }
+.nest--4 { --line: var(--nest-4-line); --bg: var(--nest-4-bg); --hover: var(--nest-4-hover); }
+.nest--5 { --line: var(--nest-5-line); --bg: var(--nest-5-bg); --hover: var(--nest-5-hover); padding-bottom: 6px; }
+/* Highlight only the box whose own heading is hovered, focused or open */
+.nest:has(> .nest-btn:hover),
+.nest:has(> .nest-btn:focus-visible),
+.nest:has(> .nest-btn[aria-expanded="true"]) { background: var(--hover); }
+.nest-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 6px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--line);
+  text-align: left;
+  cursor: pointer;
+}
+.nest-btn:focus-visible { outline: 3px solid var(--line); outline-offset: 1px; }
+.nest-name { flex: 1; }
+.nest-icon { font-size: 22px; }
+.nest-caret {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.nest-btn[aria-expanded="true"] .nest-caret { transform: rotate(180deg); background: var(--white); }
+.nest-def {
+  background: var(--white);
+  border-left: 4px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 2px 4px 8px;
+  font-size: 16px;
+}
+.nest-def[hidden] { display: none; }
+.nest-def p { margin: 0 0 6px; }
+.nest-def p:last-child { margin: 0; }
+.nest-example { color: var(--text-muted); }
+.nest-example strong { color: var(--text); }
+.term-grid--2 { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .term-grid--2, .term-grid.term-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Responsible AI definition (Best Practices) */
+.definition-card {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--white); border: 1px solid var(--border); border-left: 6px solid var(--green);
+  border-radius: var(--radius); padding: 20px 24px; margin: 8px 0 28px;
+}
+.definition-card .term-icon { margin: 0; flex-shrink: 0; }
+.definition-label { font-size: 20px; font-weight: 700; color: var(--green-deep); margin: 0 0 4px; }
+.definition-card .example-box { background: var(--gray-bg); border-radius: 8px; padding: 10px 14px; font-size: 16px; margin: 0; }
+
+/* "Where do I get started?" call to action in the orange accent (team revision) */
+.btn-accent { background: var(--warning); border-color: var(--warning); color: var(--white); }
+.btn-accent:hover { background: var(--white); border-color: var(--warning); color: var(--warning); }
+.btn-accent:focus-visible { outline-color: var(--warning); }
+
+/* Review Framework key: reads as a legend, not as buttons */
+.rf-key {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--white);
+  padding: 10px 16px; margin: 0 0 24px; font-size: 15px;
+}
+.rf-key-title { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--green-deep); margin: 0; }
+.rf-key-title .material-symbols-rounded { font-size: 20px; color: var(--green); }
+.rf-key ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.rf-key li { margin: 0; display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+.key-icon { font-size: 20px; color: var(--green); }
+/* Step tags inside the chart: plain icon + text labels, not pills */
+.who, .who--dept, .who--vendor, .who--privacy, .who--public {
+  border-radius: 0; border: 0; background: transparent; padding: 0;
+  font-size: 13px; font-weight: 500; color: var(--text-muted); gap: 4px;
+}
+.who .material-symbols-rounded { font-size: 17px; color: var(--green); }
+.rf-whos { gap: 4px 12px; }

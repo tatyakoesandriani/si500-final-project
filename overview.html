@@ -97,20 +97,64 @@
   <section class="section section--gray" id="terms" aria-labelledby="terms-title">
     <div class="container">
       <h2 id="terms-title">Key AI terms</h2>
-      <p class="section-intro">You don't need to be technical to use AI well. Most AI terms fit inside each other, like nesting boxes.</p>
+      <p class="section-intro">You don't need to be technical to use AI well. Most AI terms fit inside each other, like nesting boxes. Open any box to see what it means.</p>
 
       <div class="nest-wrap">
         <figure class="nest-figure">
-          <div class="nest nest--1">
-            <a href="#term-ai"><span class="material-symbols-rounded" aria-hidden="true">memory</span>Artificial intelligence</a>
-            <div class="nest nest--2">
-              <a href="#term-ml"><span class="material-symbols-rounded" aria-hidden="true">model_training</span>Machine learning</a>
-              <div class="nest nest--3">
-                <a href="#term-nn"><span class="material-symbols-rounded" aria-hidden="true">hub</span>Neural networks</a>
-                <div class="nest nest--4">
-                  <a href="#term-genai"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>Generative AI</a>
-                  <div class="nest nest--5">
-                    <a href="#term-llm"><span class="material-symbols-rounded" aria-hidden="true">chat</span>Large language models</a>
+          <div class="nest-toolbar">
+            <p class="nest-hint"><span class="material-symbols-rounded" aria-hidden="true">touch_app</span>Select a term to open its definition.</p>
+            <button type="button" class="btn btn-secondary nest-all" aria-pressed="false">Open all</button>
+          </div>
+          <div class="nest nest--1" id="term-ai">
+            <button type="button" class="nest-btn" aria-expanded="false" aria-controls="def-ai">
+              <span class="material-symbols-rounded nest-icon" aria-hidden="true">memory</span>
+              <span class="nest-name">Artificial intelligence (AI)</span>
+              <span class="material-symbols-rounded nest-caret" aria-hidden="true">expand_more</span>
+            </button>
+            <div class="nest-def" id="def-ai">
+              <p>Machines doing tasks that usually take human intelligence, like understanding language, spotting patterns or making predictions.</p>
+              <p class="nest-example"><strong>Example:</strong> An email filter that learns which messages are spam.</p>
+            </div>
+            <div class="nest nest--2" id="term-ml">
+              <button type="button" class="nest-btn" aria-expanded="false" aria-controls="def-ml">
+                <span class="material-symbols-rounded nest-icon" aria-hidden="true">model_training</span>
+                <span class="nest-name">Machine learning</span>
+                <span class="material-symbols-rounded nest-caret" aria-hidden="true">expand_more</span>
+              </button>
+              <div class="nest-def" id="def-ml">
+                <p>AI that learns a task from data instead of following rules a person wrote. It uses algorithms: sets of steps for solving a problem.</p>
+                <p class="nest-example"><strong>Example:</strong> A system that learns to sort incoming requests by type after seeing thousands of past ones.</p>
+              </div>
+              <div class="nest nest--3" id="term-nn">
+                <button type="button" class="nest-btn" aria-expanded="false" aria-controls="def-nn">
+                  <span class="material-symbols-rounded nest-icon" aria-hidden="true">hub</span>
+                  <span class="nest-name">Neural networks</span>
+                  <span class="material-symbols-rounded nest-caret" aria-hidden="true">expand_more</span>
+                </button>
+                <div class="nest-def" id="def-nn">
+                  <p>Machine learning loosely modeled on the brain. Layers of connected "nodes" pass information along and adjust as they learn.</p>
+                  <p class="nest-example"><strong>Example:</strong> Software that reads handwriting on a scanned form.</p>
+                </div>
+                <div class="nest nest--4" id="term-genai">
+                  <button type="button" class="nest-btn" aria-expanded="false" aria-controls="def-genai">
+                    <span class="material-symbols-rounded nest-icon" aria-hidden="true">auto_awesome</span>
+                    <span class="nest-name">Generative AI</span>
+                    <span class="material-symbols-rounded nest-caret" aria-hidden="true">expand_more</span>
+                  </button>
+                  <div class="nest-def" id="def-genai">
+                    <p>AI that creates new content, such as text, images, audio or video, from what you ask for.</p>
+                    <p class="nest-example"><strong>Example:</strong> Asking a tool to write a first draft of a staff newsletter.</p>
+                  </div>
+                  <div class="nest nest--5" id="term-llm">
+                    <button type="button" class="nest-btn" aria-expanded="false" aria-controls="def-llm">
+                      <span class="material-symbols-rounded nest-icon" aria-hidden="true">chat</span>
+                      <span class="nest-name">Large language models (LLMs)</span>
+                      <span class="material-symbols-rounded nest-caret" aria-hidden="true">expand_more</span>
+                    </button>
+                    <div class="nest-def" id="def-llm">
+                      <p>Generative AI trained on huge amounts of text so it can read and write language. It predicts likely words, so it can sound confident and still be wrong.</p>
+                      <p class="nest-example"><strong>Example:</strong> The models behind Copilot, ChatGPT and Claude.</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -121,11 +165,11 @@
         <div class="nest-side">
           <div class="card">
             <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">forum</span>How you use it</h3>
-            <p><a href="#term-chatbot">Chatbots</a> and <a href="#term-agentic">agentic AI</a> are ways these models show up in the tools you use.</p>
+            <p><a href="#term-chatbot">Chatbots</a> and <a href="#term-agentic">agentic AI</a> are ways these models show up in the tools you use. See their definitions below.</p>
           </div>
           <div class="card">
             <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">verified_user</span>How to use it well</h3>
-            <p><a href="#term-responsible">Responsible AI</a> applies to all of it.</p>
+            <p><a href="best-practices.html#responsible-ai">Responsible AI</a> applies to all of it. It's defined on the Best Practices page.</p>
           </div>
           <div class="callout">
             <p class="callout-title"><span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>What isn't AI?</p>
@@ -134,37 +178,7 @@
         </div>
       </div>
 
-      <div class="term-grid">
-        <article class="card term-card" id="term-ai">
-          <span class="term-icon"><span class="material-symbols-rounded" aria-hidden="true">memory</span></span>
-          <h3>Artificial intelligence (AI)</h3>
-          <p>Machines doing tasks that usually take human intelligence, like understanding language, spotting patterns or making predictions.</p>
-          <p class="example-box"><strong>Example:</strong> An email filter that learns which messages are spam.</p>
-        </article>
-        <article class="card term-card" id="term-ml">
-          <span class="term-icon"><span class="material-symbols-rounded" aria-hidden="true">model_training</span></span>
-          <h3>Machine learning</h3>
-          <p>AI that learns a task from data instead of following rules a person wrote. It uses algorithms: sets of steps for solving a problem.</p>
-          <p class="example-box"><strong>Example:</strong> A system that learns to sort incoming requests by type after seeing thousands of past ones.</p>
-        </article>
-        <article class="card term-card" id="term-nn">
-          <span class="term-icon"><span class="material-symbols-rounded" aria-hidden="true">hub</span></span>
-          <h3>Neural network</h3>
-          <p>Machine learning loosely modeled on the brain. Layers of connected "nodes" pass information along and adjust as they learn.</p>
-          <p class="example-box"><strong>Example:</strong> Software that reads handwriting on a scanned form.</p>
-        </article>
-        <article class="card term-card" id="term-genai">
-          <span class="term-icon"><span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span></span>
-          <h3>Generative AI</h3>
-          <p>AI that creates new content, such as text, images, audio or video, from what you ask for.</p>
-          <p class="example-box"><strong>Example:</strong> Asking a tool to write a first draft of a staff newsletter.</p>
-        </article>
-        <article class="card term-card" id="term-llm">
-          <span class="term-icon"><span class="material-symbols-rounded" aria-hidden="true">chat</span></span>
-          <h3>Large language model (LLM)</h3>
-          <p>Generative AI trained on huge amounts of text so it can read and write language. It predicts likely words, so it can sound confident and still be wrong.</p>
-          <p class="example-box"><strong>Example:</strong> The models behind Copilot, ChatGPT and Claude.</p>
-        </article>
+      <div class="term-grid term-grid--2">
         <article class="card term-card" id="term-chatbot">
           <span class="term-icon"><span class="material-symbols-rounded" aria-hidden="true">forum</span></span>
           <h3>Chatbot</h3>
@@ -176,12 +190,6 @@
           <h3>Agentic AI</h3>
           <p>AI that plans and takes several steps on its own to reach a goal, like searching, filling in forms or sending messages.</p>
           <p class="example-box"><strong>Example:</strong> An assistant that finds a meeting time, books a room and drafts the invite for you to approve.</p>
-        </article>
-        <article class="card term-card" id="term-responsible">
-          <span class="term-icon"><span class="material-symbols-rounded" aria-hidden="true">verified_user</span></span>
-          <h3>Responsible AI</h3>
-          <p>Building and using AI so it's safe, fair, private, transparent and accountable, with people in charge of the results.</p>
-          <p class="example-box"><strong>Example:</strong> Fact-checking an AI summary and noting that AI helped draft it.</p>
         </article>
       </div>
     </div>

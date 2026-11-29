@@ -47,7 +47,7 @@ window.FC_SEARCH_INDEX = [
 "page": "AI Overview",
 "title": "Key AI terms",
 "url": "overview.html#terms",
-"text": "Key AI terms You don't need to be technical to use AI well. Most AI terms fit inside each other, like nesting boxes. Artificial intelligence Machine learning Neural networks Generative AI Large language models A simplified view. Each box is a type of the box around it: large language models are a type of generative AI, built on neural networks, a type of machine learning, which is a type of AI. How you use it Chatbots and agentic AI are ways these models show up in the tools you use. How to use it well Responsible AI applies to all of it. What isn't AI? Tools built from rules a person wrote and fully understands, like a tax spreadsheet. Rough test: if you can't write out every rule the system follows, it's probably AI. Artificial intelligence (AI) Machines doing tasks that usually take human intelligence, like understanding language, spotting patterns or making predictions. Example: An email filter that learns which messages are spam. Machine learning AI that learns a task from data instead of following rules a person wrote. It uses algorithms: sets of steps for solving a problem. Example: A system that learns to sort incoming requests by type after seeing thousands of past ones. Neural network Machine learning loosely modeled on the brain. Layers of connected \"nodes\" pass information along and adjust as they learn. Example: Software that reads handwriting on a scanned form. Generative AI AI that creates new content, such as text, images, audio or video, from what you ask for"
+"text": "Key AI terms You don't need to be technical to use AI well. Most AI terms fit inside each other, like nesting boxes. Open any box to see what it means. Select a term to open its definition. Open all Artificial intelligence (AI) Machines doing tasks that usually take human intelligence, like understanding language, spotting patterns or making predictions. Example: An email filter that learns which messages are spam. Machine learning AI that learns a task from data instead of following rules a person wrote. It uses algorithms: sets of steps for solving a problem. Example: A system that learns to sort incoming requests by type after seeing thousands of past ones. Neural networks Machine learning loosely modeled on the brain. Layers of connected \"nodes\" pass information along and adjust as they learn. Example: Software that reads handwriting on a scanned form. Generative AI AI that creates new content, such as text, images, audio or video, from what you ask for. Example: Asking a tool to write a first draft of a staff newsletter. Large language models (LLMs) Generative AI trained on huge amounts of text so it can read and write language. It predicts likely words, so it can sound confident and still be wrong. Example: The models behind Copilot, ChatGPT and Claude. A simplified view. Each box is a type of the box around it: large language models are a type of generative AI, built on neural networks, a type of machine learning, which is a type of AI. How you use it Chatbots and agen"
 },
 {
 "kind": "section",
@@ -82,35 +82,35 @@ window.FC_SEARCH_INDEX = [
 "page": "AI Overview",
 "title": "Artificial intelligence (AI)",
 "url": "overview.html#term-ai",
-"text": "Artificial intelligence (AI) Machines doing tasks that usually take human intelligence, like understanding language, spotting patterns or making predictions. Example: An email filter that learns which messages are spam."
+"text": "Machines doing tasks that usually take human intelligence, like understanding language, spotting patterns or making predictions. Example: An email filter that learns which messages are spam."
 },
 {
 "kind": "item",
 "page": "AI Overview",
 "title": "Machine learning",
 "url": "overview.html#term-ml",
-"text": "Machine learning AI that learns a task from data instead of following rules a person wrote. It uses algorithms: sets of steps for solving a problem. Example: A system that learns to sort incoming requests by type after seeing thousands of past ones."
+"text": "AI that learns a task from data instead of following rules a person wrote. It uses algorithms: sets of steps for solving a problem. Example: A system that learns to sort incoming requests by type after seeing thousands of past ones."
 },
 {
 "kind": "item",
 "page": "AI Overview",
-"title": "Neural network",
+"title": "Neural networks",
 "url": "overview.html#term-nn",
-"text": "Neural network Machine learning loosely modeled on the brain. Layers of connected \"nodes\" pass information along and adjust as they learn. Example: Software that reads handwriting on a scanned form."
+"text": "Machine learning loosely modeled on the brain. Layers of connected \"nodes\" pass information along and adjust as they learn. Example: Software that reads handwriting on a scanned form."
 },
 {
 "kind": "item",
 "page": "AI Overview",
 "title": "Generative AI",
 "url": "overview.html#term-genai",
-"text": "Generative AI AI that creates new content, such as text, images, audio or video, from what you ask for. Example: Asking a tool to write a first draft of a staff newsletter."
+"text": "AI that creates new content, such as text, images, audio or video, from what you ask for. Example: Asking a tool to write a first draft of a staff newsletter."
 },
 {
 "kind": "item",
 "page": "AI Overview",
-"title": "Large language model (LLM)",
+"title": "Large language models (LLMs)",
 "url": "overview.html#term-llm",
-"text": "Large language model (LLM) Generative AI trained on huge amounts of text so it can read and write language. It predicts likely words, so it can sound confident and still be wrong. Example: The models behind Copilot, ChatGPT and Claude."
+"text": "Generative AI trained on huge amounts of text so it can read and write language. It predicts likely words, so it can sound confident and still be wrong. Example: The models behind Copilot, ChatGPT and Claude."
 },
 {
 "kind": "item",
@@ -125,13 +125,6 @@ window.FC_SEARCH_INDEX = [
 "title": "Agentic AI",
 "url": "overview.html#term-agentic",
 "text": "Agentic AI AI that plans and takes several steps on its own to reach a goal, like searching, filling in forms or sending messages. Example: An assistant that finds a meeting time, books a room and drafts the invite for you to approve."
-},
-{
-"kind": "item",
-"page": "AI Overview",
-"title": "Responsible AI",
-"url": "overview.html#term-responsible",
-"text": "Responsible AI Building and using AI so it's safe, fair, private, transparent and accountable, with people in charge of the results. Example: Fact-checking an AI summary and noting that AI helped draft it."
 },
 {
 "kind": "item",
@@ -292,7 +285,7 @@ window.FC_SEARCH_INDEX = [
 "page": "Tools and Resources",
 "title": "AI Review Framework",
 "url": "tools.html#review-framework",
-"text": "AI Review Framework For buying or adopting a new AI system This is not for everyday chatbot use. For daily use of approved tools, see Best Practices . Reviews are run by [TO FILL IN: County office that conducts AI reviews] . Who does it: Your department Vendor Privacy or cybersecurity office The public Is the tool AI? Probably, if it uses data to predict, recommend or decide, supports or replaces human decisions, or is sold as \"personalized,\" \"tailored\" or \"adaptive.\" No: this framework doesn't apply. Not sure? Ask [TO FILL IN: review office] . Yes 1 Proposal A department submits a purchase request involving AI, or a vendor updates a tool the County already uses. Department Vendor 2 Risk analysis Rated on whether people can opt out and how serious the possible harm is. If unclear, choose the higher level. Privacy office The risk level decides which path the project takes: Low-risk path Opt-in, informational outputs, no automated decisions, short-term and reversible effects. Lighter review No full assessment needed. To final review Medium-risk path Uses identifiable information, people keep the final decision, periodic oversight. 3 Assessment Impact assessment by the department AI fact sheet by the vendor Of public interest? Add step 4, public engagement. To final review High-risk path Compulsory, automated decisions with little oversight and major impact on rights, safety or quality of life. 3 Assessment Impact assessment by the department AI fact sheet by the vendor 4 Public"
+"text": "AI Review Framework For buying or adopting a new AI system This is not for everyday chatbot use. For daily use of approved tools, see Best Practices . Reviews are run by [TO FILL IN: County office that conducts AI reviews] . Key: who does each step in the chart Your department Vendor Privacy or cybersecurity office The public Is the tool AI? Probably, if it uses data to predict, recommend or decide, supports or replaces human decisions, or is sold as \"personalized,\" \"tailored\" or \"adaptive.\" No: this framework doesn't apply. Not sure? Ask [TO FILL IN: review office] . Yes 1 Proposal A department submits a purchase request involving AI, or a vendor updates a tool the County already uses. Department Vendor 2 Risk analysis Rated on whether people can opt out and how serious the possible harm is. If unclear, choose the higher level. Privacy office The risk level decides which path the project takes: Low-risk path Opt-in, informational outputs, no automated decisions, short-term and reversible effects. Lighter review No full assessment needed. To final review Medium-risk path Uses identifiable information, people keep the final decision, periodic oversight. 3 Assessment Impact assessment by the department AI fact sheet by the vendor Of public interest? Add step 4, public engagement. To final review High-risk path Compulsory, automated decisions with little oversight and major impact on rights, safety or quality of life. 3 Assessment Impact assessment by the department AI fact shee"
 },
 {
 "kind": "item",
@@ -369,7 +362,7 @@ window.FC_SEARCH_INDEX = [
 "page": "Best Practices",
 "title": "Responsible use",
 "url": "best-practices.html#responsible",
-"text": "Responsible use Four things to keep in mind every time you use AI. Security and privacy Only enter information that's ready to be made public. Don't enter Social Security, bank or credit card numbers unless IT has approved it. Remove personal details from outputs before sharing. Watch for AI-powered phishing and deepfakes. Practice spotting sensitive data Ethics AI can repeat biases about race, sex, gender identity, ability and more. Correct stereotypes and use inclusive language. Don't rely on AI detection tools. They're unreliable and can lead to false accusations. Read the County's AI principles Discouraged uses These are risky or unethical. Avoid them: Sensitive data (PII, CJIS, HIPAA and judicial) Automated decision-making Biometric identification Emotion analysis Social scoring Behavior manipulation Autonomous weapons systems Check a use case Human in the loop A person reviews every output and makes the final decision. You're accountable for any AI content you use. The higher the risk, the more careful your review. Practice checking AI output"
+"text": "Responsible use What is responsible AI? Building and using AI so it's safe, fair, private, transparent and accountable, with people in charge of the results. Example: Fact-checking an AI summary and noting that AI helped draft it. Four things to keep in mind every time you use AI. Security and privacy Only enter information that's ready to be made public. Don't enter Social Security, bank or credit card numbers unless IT has approved it. Remove personal details from outputs before sharing. Watch for AI-powered phishing and deepfakes. Practice spotting sensitive data Ethics AI can repeat biases about race, sex, gender identity, ability and more. Correct stereotypes and use inclusive language. Don't rely on AI detection tools. They're unreliable and can lead to false accusations. Read the County's AI principles Discouraged uses These are risky or unethical. Avoid them: Sensitive data (PII, CJIS, HIPAA and judicial) Automated decision-making Biometric identification Emotion analysis Social scoring Behavior manipulation Autonomous weapons systems Check a use case Human in the loop A person reviews every output and makes the final decision. You're accountable for any AI content you use. The higher the risk, the more careful your review. Practice checking AI output"
 },
 {
 "kind": "section",
@@ -405,6 +398,13 @@ window.FC_SEARCH_INDEX = [
 "title": "Don't use personal AI accounts for County work",
 "url": "best-practices.html#personal-accounts",
 "text": "Don't use personal AI accounts for County work Use County-approved tools and sign in with your work account. Anything you type into an AI tool for County work can be a public record, even on a personal device, and personal accounts keep that record outside County control. You are also responsible for any vendor terms you agree to. See County-approved tools"
+},
+{
+"kind": "item",
+"page": "Best Practices",
+"title": "What is responsible AI?",
+"url": "best-practices.html#responsible-ai",
+"text": "What is responsible AI? Building and using AI so it's safe, fair, private, transparent and accountable, with people in charge of the results. Example: Fact-checking an AI summary and noting that AI helped draft it."
 },
 {
 "kind": "item",

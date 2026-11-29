@@ -31,9 +31,16 @@ for page in PAGES:
         items.append({"kind": "section", "page": page_name, "title": title,
                       "url": f"{page}#{sec['id']}", "text": clean(sec)[:1500]})
     for el in main.find_all(["article", "details", "tr", "div"], id=True):
-        if el.name == "div" and "callout" not in (el.get("class") or []):
+        classes = el.get("class") or []
+        if el.name == "div" and not ({"callout", "nest", "definition-card"} & set(classes)):
             continue
-        h = el.select_one(".qa-summary-text") or el.find(["h3", "summary", "th", "p"])
+        if "nest" in classes:  # nested term box: index only its own name and definition
+            name = el.find(class_="nest-name")
+            definition = el.find(class_="nest-def")
+            items.append({"kind": "item", "page": page_name, "title": clean(name),
+                          "url": f"{page}#{el['id']}", "text": clean(definition)})
+            continue
+        h = el.select_one(".qa-summary-text, .definition-label") or el.find(["h3", "summary", "th", "p"])
         if not h:
             continue
         items.append({"kind": "item", "page": page_name, "title": clean(h),

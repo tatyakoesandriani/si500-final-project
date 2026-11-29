@@ -587,4 +587,36 @@
     applyQa("all");
   }
 
+
+  /* ---------- 14. Key AI terms: expandable nested chart (AI Overview) ---------- */
+  var nestBtns = $all(".nest-btn");
+  if (nestBtns.length) {
+    var setNest = function (btn, open) {
+      btn.setAttribute("aria-expanded", String(open));
+      document.getElementById(btn.getAttribute("aria-controls")).hidden = !open;
+    };
+    var allBtn = $(".nest-all");
+    var syncAll = function () {
+      var allOpen = nestBtns.every(function (b) { return b.getAttribute("aria-expanded") === "true"; });
+      if (allBtn) { allBtn.textContent = allOpen ? "Close all" : "Open all"; allBtn.setAttribute("aria-pressed", String(allOpen)); }
+    };
+    nestBtns.forEach(function (b) {
+      setNest(b, false);
+      b.addEventListener("click", function () { setNest(b, b.getAttribute("aria-expanded") !== "true"); syncAll(); });
+    });
+    if (allBtn) {
+      allBtn.addEventListener("click", function () {
+        var open = allBtn.getAttribute("aria-pressed") !== "true";
+        nestBtns.forEach(function (b) { setNest(b, open); });
+        syncAll();
+      });
+    }
+    // Links and search results that point at a term (#term-ml) open that box.
+    var openTerm = function () {
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      if (t && t.classList.contains("nest")) { setNest($(".nest-btn", t), true); syncAll(); }
+    };
+    window.addEventListener("hashchange", openTerm);
+    openTerm();
+  }
 })();
