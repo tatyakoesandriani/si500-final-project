@@ -107,16 +107,24 @@
         var exp = cell.getAttribute("data-exposure");
         var imp = cell.getAttribute("data-impact");
         matrixResult.innerHTML = "";
-        var heading = el("h3", { "class": "level-name" + (level === "high" ? " level-high" : "") }, [icon(info.icon), document.createTextNode(info.name)]);
-        matrixResult.appendChild(heading);
-        matrixResult.appendChild(el("p", { "class": "muted", text: "Information exposure: " + exp + ". Adverse impact: " + imp + "." }));
-        matrixResult.appendChild(el("p", { html: "<strong>What to do:</strong> " + info.todo }));
+        var band = el("div", { "class": "result-band result-band--" + level }, [
+          el("h3", null, [icon(info.icon), document.createTextNode(info.name)])
+        ]);
         var link = el("a", { href: "#risk-examples", text: "See example use cases for this level" });
         link.addEventListener("click", function () {
           var tab = document.getElementById(info.tab);
           if (tab) tab.click();
         });
-        matrixResult.appendChild(el("p", null, [link]));
+        var body = el("div", { "class": "result-body" }, [
+          el("p", { "class": "result-meta" }, [
+            el("span", { "class": "meta-chip", text: "Exposure: " + exp }),
+            el("span", { "class": "meta-chip", text: "Impact: " + imp })
+          ]),
+          el("p", { html: "<strong>What to do:</strong> " + info.todo }),
+          el("p", null, [link])
+        ]);
+        matrixResult.appendChild(band);
+        matrixResult.appendChild(body);
       });
     });
   }
@@ -379,5 +387,231 @@
       if (focusLast) title.focus();
     }
     render(false);
+  }
+
+  /* ---------- 7. Sticky header height (keeps anchor jumps from hiding under it) ---------- */
+  var stickyTop = $(".sticky-top");
+  function setStickyHeight() {
+    if (!stickyTop) return;
+    document.documentElement.style.setProperty("--sticky-h", (stickyTop.offsetHeight + 12) + "px");
+  }
+  setStickyHeight();
+  window.addEventListener("resize", setStickyHeight);
+
+  /* ---------- 8. Back-to-top button ---------- */
+  var toTop = $(".back-to-top");
+  if (toTop) {
+    var onScroll = function () { toTop.classList.toggle("is-visible", window.scrollY > 500); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      var brand = $(".brand");
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- 9. "Jump to sections" bar: mark the section you're reading ---------- */
+  var jumpLinks = $all(".jump-list a");
+  if (jumpLinks.length && "IntersectionObserver" in window) {
+    var byId = {};
+    jumpLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var targets = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
+      var current = null;
+      targets.forEach(function (t) { if (!current && visible[t.id]) current = t.id; });
+      jumpLinks.forEach(function (a) {
+        if (a === byId[current]) {
+          a.setAttribute("aria-current", "true");
+          var list = a.closest(".jump-list");
+          if (list && list.scrollWidth > list.clientWidth) {
+            list.scrollLeft = a.offsetLeft - list.offsetLeft - 16;
+          }
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+
+  /* ---------- 10. Open a <details> when a link or search result points to it ---------- */
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var t = document.getElementById(id);
+    if (t && t.tagName === "DETAILS") t.open = true;
+    if (t) {
+      var parentDetails = t.closest("details");
+      if (parentDetails) parentDetails.open = true;
+    }
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+
+  /* ---------- 11. Site search ----------
+     Uses js/search-index.js (a static list of every section on every page),
+     so it works without a server. Update that file when page content changes. */
+  var searchToggle = $(".search-toggle");
+  var searchPanel = $("#search-panel");
+  var searchInput = $("#site-search");
+  var searchResults = $("#search-results");
+  var searchStatus = $("#search-status");
+  var INDEX = window.FC_SEARCH_INDEX || [];
+
+  function escapeHtml(t) {
+    return t.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
+  function escapeRe(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function highlight(text, words) {
+    var safe = escapeHtml(text);
+    words.forEach(function (w) {
+      safe = safe.replace(new RegExp("(" + escapeRe(escapeHtml(w)) + ")", "ig"), "<mark>$1</mark>");
+    });
+    return safe;
+  }
+  function snippet(text, words) {
+    var lower = text.toLowerCase();
+    var pos = -1;
+    words.some(function (w) { pos = lower.indexOf(w); return pos >= 0; });
+    var start = Math.max(0, pos - 60);
+    var out = text.slice(start, start + 170);
+    return (start > 0 ? "…" : "") + out + (start + 170 < text.length ? "…" : "");
+  }
+  function runSearch() {
+    var q = searchInput.value.trim().toLowerCase();
+    searchResults.innerHTML = "";
+    if (q.length < 2) { searchStatus.textContent = q.length ? "Keep typing…" : ""; return; }
+    var words = q.split(/\s+/).filter(Boolean);
+    var hits = INDEX.map(function (item) {
+      var title = item.title.toLowerCase();
+      var text = item.text.toLowerCase();
+      var score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var inTitle = title.indexOf(words[i]) >= 0;
+        var inText = text.indexOf(words[i]) >= 0;
+        if (!inTitle && !inText) return null;
+        score += (inTitle ? 5 : 0) + (inText ? 1 : 0);
+      }
+      if (item.kind === "section") score += 1;
+      return { item: item, score: score };
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; }).slice(0, 10);
+
+    searchStatus.textContent = hits.length
+      ? hits.length + (hits.length === 1 ? " result" : " results") + (hits.length === 10 ? " (showing the top 10)" : "")
+      : "No results. Try another word, or visit Contact and Help.";
+    hits.forEach(function (h) {
+      var a = el("a", { href: h.item.url });
+      a.appendChild(el("span", { "class": "result-page", text: h.item.page }));
+      a.appendChild(el("span", { "class": "result-title", html: highlight(h.item.title, words) }));
+      a.appendChild(el("span", { "class": "result-snippet", html: highlight(snippet(h.item.text, words), words) }));
+      a.addEventListener("click", function () { closeSearch(false); });
+      searchResults.appendChild(el("li", null, [a]));
+    });
+    if (!hits.length) {
+      searchResults.appendChild(el("li", null, [el("a", { href: "contact.html", html: '<span class="result-title">Contact and Help</span><span class="result-snippet">Can\'t find it? Ask a person.</span>' })]));
+    }
+  }
+  function openSearch() {
+    searchPanel.hidden = false;
+    searchToggle.setAttribute("aria-expanded", "true");
+    if (nav && nav.classList.contains("is-open")) { nav.classList.remove("is-open"); navToggle.setAttribute("aria-expanded", "false"); }
+    searchInput.focus();
+    setStickyHeight();
+  }
+  function closeSearch(returnFocus) {
+    searchPanel.hidden = true;
+    searchToggle.setAttribute("aria-expanded", "false");
+    if (returnFocus) searchToggle.focus();
+    setStickyHeight();
+  }
+  if (searchToggle && searchPanel && searchInput) {
+    searchToggle.addEventListener("click", function () {
+      if (searchPanel.hidden) openSearch(); else closeSearch(true);
+    });
+    $(".search-close", searchPanel).addEventListener("click", function () { closeSearch(true); });
+    searchInput.addEventListener("input", runSearch);
+    $(".search-form", searchPanel).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var first = $("a", searchResults);
+      if (first) first.focus();
+    });
+    searchPanel.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeSearch(true);
+    });
+    if (navToggle) navToggle.addEventListener("click", function () { if (!searchPanel.hidden) closeSearch(false); setStickyHeight(); });
+  }
+
+  /* ---------- 12. Tools table: search and status filter ---------- */
+  var toolFilter = $("#tool-filter");
+  var toolBody = $("#tools-tbody");
+  if (toolFilter && toolBody) {
+    var toolRows = $all("tr[data-status]", toolBody);
+    var statusChips = $all("[data-status-filter]");
+    var toolCount = $("#tool-count");
+    var activeStatus = "all";
+    var emptyRow = el("tr", { "class": "no-results-row", hidden: "" }, [
+      el("td", { colspan: "6", text: "No tools match. Clear the search or pick another status." })
+    ]);
+    toolBody.appendChild(emptyRow);
+    var applyTools = function () {
+      var q = toolFilter.value.trim().toLowerCase();
+      var shown = 0;
+      toolRows.forEach(function (r) {
+        var ok = (activeStatus === "all" || r.getAttribute("data-status") === activeStatus) &&
+                 (!q || r.textContent.toLowerCase().indexOf(q) >= 0);
+        r.hidden = !ok;
+        if (ok) shown++;
+      });
+      emptyRow.hidden = shown !== 0;
+      toolCount.textContent = "Showing " + shown + " of " + toolRows.length + " tools";
+    };
+    toolFilter.addEventListener("input", applyTools);
+    statusChips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        activeStatus = c.getAttribute("data-status-filter");
+        statusChips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+        applyTools();
+      });
+    });
+    applyTools();
+  }
+
+  /* ---------- 13. Q&A filter (AI Overview) ---------- */
+  var qaChips = $all("[data-qa-filter]");
+  if (qaChips.length) {
+    var qaItems = $all("#qa-list details");
+    var qaCount = $("#qa-count");
+    var applyQa = function (f) {
+      var shown = 0;
+      qaItems.forEach(function (d) {
+        var ok = f === "all" || d.getAttribute("data-qa-type") === f;
+        d.hidden = !ok;
+        if (ok) shown++;
+      });
+      qaCount.textContent = "Showing " + shown + " of " + qaItems.length + " questions";
+    };
+    qaChips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        qaChips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+        applyQa(c.getAttribute("data-qa-filter"));
+      });
+    });
+    applyQa("all");
+  }
+
+  /* ---------- 14. AI Review Framework: highlight a risk path ---------- */
+  var rfLanes = $("#rf-lanes");
+  if (rfLanes) {
+    var rfChips = $all("[data-rf]");
+    rfChips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        rfChips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
+        rfLanes.setAttribute("data-highlight", c.getAttribute("data-rf"));
+      });
+    });
   }
 })();

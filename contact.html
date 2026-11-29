@@ -10,38 +10,66 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/search-index.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shared header: same on every page. Logo is a placeholder box by design. -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="logo-placeholder" role="img" aria-label="Organization logo placeholder">Organization logo</span>
-        <span class="brand-name">[FILLER] County AI 101</span>
-      </a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
-      </button>
-    </div>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <div class="container">
-        <ul>
+  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). Logo is a placeholder box by design. -->
+  <div class="sticky-top" id="top">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="logo-placeholder" role="img" aria-label="Organization logo placeholder">Organization logo</span>
+          <span class="brand-name">[FILLER] County AI 101</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="overview.html">AI Overview</a></li>
         <li><a href="tools.html">Tools and Resources</a></li>
         <li><a href="best-practices.html">Best Practices</a></li>
         <li><a href="contact.html" aria-current="page">Contact and Help</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-toggle" aria-expanded="false" aria-controls="search-panel">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span><span class="btn-text">Search</span><span class="visually-hidden"> this site</span>
+          </button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+            <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+          </button>
+        </div>
+      </div>
+      <div class="search-panel" id="search-panel" hidden>
+        <div class="container">
+          <form role="search" class="search-form" action="#" aria-label="Site search">
+            <label for="site-search">Search all AI 101 pages</label>
+            <div class="search-row">
+              <input type="search" id="site-search" autocomplete="off" placeholder="Try &quot;cite&quot;, &quot;Copilot&quot; or &quot;sensitive data&quot;" aria-describedby="search-status" aria-controls="search-results">
+              <button type="button" class="btn btn-secondary search-close">Close</button>
+            </div>
+            <p class="search-status" id="search-status" aria-live="polite"></p>
+            <ul class="search-results" id="search-results"></ul>
+          </form>
+        </div>
+      </div>
+    </header>
+    <nav class="jump-bar" aria-label="Jump to sections">
+      <div class="container jump-inner">
+        <span class="jump-label"><span class="material-symbols-rounded" aria-hidden="true">low_priority</span><span class="jump-text">Jump to sections</span><span class="visually-hidden">:</span></span>
+        <ul class="jump-list">
+          <li><a href="#before">Before you reach out</a></li>
+          <li><a href="#contacts">Contacts</a></li>
         </ul>
       </div>
     </nav>
-  </header>
+  </div>
 
 <main id="main">
 
-  <section class="section hero" aria-labelledby="page-title">
+  <section class="section hero" id="intro" aria-labelledby="page-title">
     <div class="container">
       <span class="eyebrow">Contact and Help</span>
       <h1 id="page-title">Who to contact for AI help</h1>
@@ -49,8 +77,29 @@
     </div>
   </section>
 
+  <!-- Source: San José Generative AI Guidelines, "Baseline rules" (check with your manager or department first) -->
+  <section class="section section--gray" id="before" aria-labelledby="before-title">
+    <div class="container">
+      <h2 id="before-title">Before you reach out</h2>
+      <div class="grid grid--3">
+        <div class="card">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">supervisor_account</span>Ask your manager</h3>
+          <p>Your department may have its own AI rules.</p>
+        </div>
+        <div class="card">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">quiz</span>Try the quiz</h3>
+          <p><a href="index.html#get-started">Where do I get started?</a> points you to the right section.</p>
+        </div>
+        <div class="card">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">account_tree</span>Check your use case</h3>
+          <p><a href="best-practices.html#approval-flow">Will this use case be approved?</a> walks you through the risk questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Source: Project brief, Page 5 (contacts NOT YET PROVIDED). Every contact detail and every "contact for" topic below is a placeholder to confirm with the County. -->
-  <section class="section section--gray" aria-labelledby="contacts-title">
+  <section class="section" id="contacts" aria-labelledby="contacts-title">
     <div class="container">
       <h2 id="contacts-title">Contacts</h2>
       <div class="placeholder-block">
@@ -114,27 +163,6 @@
     </div>
   </section>
 
-  <!-- Source: San José Generative AI Guidelines, "Baseline rules" (check with your manager or department first) -->
-  <section class="section" aria-labelledby="before-title">
-    <div class="container">
-      <h2 id="before-title">Before you reach out</h2>
-      <div class="grid grid--3">
-        <div class="card card--gray">
-          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">supervisor_account</span>Ask your manager</h3>
-          <p>Your department may have its own AI rules.</p>
-        </div>
-        <div class="card card--gray">
-          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">quiz</span>Try the quiz</h3>
-          <p><a href="index.html#get-started">Where do I get started?</a> points you to the right section.</p>
-        </div>
-        <div class="card card--gray">
-          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">account_tree</span>Check your use case</h3>
-          <p><a href="best-practices.html#approval-flow">Will this use case be approved?</a> walks you through the risk questions.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
   <!-- Shared footer: same on every page -->
@@ -165,5 +193,7 @@
       <p class="footer-bottom">This site is an extension of the [FILLER] County website.</p>
     </div>
   </footer>
+
+  <a class="back-to-top" href="#top"><span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>Back to top</a>
 </body>
 </html>

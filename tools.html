@@ -10,50 +10,72 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/search-index.js" defer></script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shared header: same on every page. Logo is a placeholder box by design. -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="logo-placeholder" role="img" aria-label="Organization logo placeholder">Organization logo</span>
-        <span class="brand-name">[FILLER] County AI 101</span>
-      </a>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
-      </button>
-    </div>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <div class="container">
-        <ul>
+  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). Logo is a placeholder box by design. -->
+  <div class="sticky-top" id="top">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <span class="logo-placeholder" role="img" aria-label="Organization logo placeholder">Organization logo</span>
+          <span class="brand-name">[FILLER] County AI 101</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="overview.html">AI Overview</a></li>
         <li><a href="tools.html" aria-current="page">Tools and Resources</a></li>
         <li><a href="best-practices.html">Best Practices</a></li>
         <li><a href="contact.html">Contact and Help</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="search-toggle" aria-expanded="false" aria-controls="search-panel">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span><span class="btn-text">Search</span><span class="visually-hidden"> this site</span>
+          </button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+            <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+          </button>
+        </div>
+      </div>
+      <div class="search-panel" id="search-panel" hidden>
+        <div class="container">
+          <form role="search" class="search-form" action="#" aria-label="Site search">
+            <label for="site-search">Search all AI 101 pages</label>
+            <div class="search-row">
+              <input type="search" id="site-search" autocomplete="off" placeholder="Try &quot;cite&quot;, &quot;Copilot&quot; or &quot;sensitive data&quot;" aria-describedby="search-status" aria-controls="search-results">
+              <button type="button" class="btn btn-secondary search-close">Close</button>
+            </div>
+            <p class="search-status" id="search-status" aria-live="polite"></p>
+            <ul class="search-results" id="search-results"></ul>
+          </form>
+        </div>
+      </div>
+    </header>
+    <nav class="jump-bar" aria-label="Jump to sections">
+      <div class="container jump-inner">
+        <span class="jump-label"><span class="material-symbols-rounded" aria-hidden="true">low_priority</span><span class="jump-text">Jump to sections</span><span class="visually-hidden">:</span></span>
+        <ul class="jump-list">
+          <li><a href="#tools-table">Approved tools</a></li>
+          <li><a href="#policy">Acceptable Use Policy</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#review-framework">AI Review Framework</a></li>
         </ul>
       </div>
     </nav>
-  </header>
+  </div>
 
 <main id="main">
 
-  <section class="section hero" aria-labelledby="page-title">
+  <section class="section hero" id="intro" aria-labelledby="page-title">
     <div class="container">
       <span class="eyebrow">Tools and Resources</span>
       <h1 id="page-title">AI tools, policy and training</h1>
       <p class="lead">See which AI tools the County supports, what the Acceptable Use Policy says about AI, how to get trained and how new AI systems get reviewed.</p>
-      <nav aria-label="On this page">
-        <div class="btn-row">
-          <a class="btn btn-secondary" href="#tools-table">Approved tools</a>
-          <a class="btn btn-secondary" href="#policy">Acceptable Use Policy</a>
-          <a class="btn btn-secondary" href="#training">Training</a>
-          <a class="btn btn-secondary" href="#review-framework">AI Review Framework</a>
-        </div>
-      </nav>
     </div>
   </section>
 
@@ -62,6 +84,22 @@
     <div class="container">
       <h2 id="tools-title">Approved and pilot AI tools</h2>
       <p class="section-intro">"Available" tools are open to staff now. "Pilot" tools are being tested with a limited group. Placeholder text in orange still needs real County details. On a phone, swipe the table sideways to see every column.</p>
+      <div class="filter-bar" role="search" aria-label="Filter the tools table">
+        <div class="filter-field">
+          <label for="tool-filter">Search tools</label>
+          <input type="search" id="tool-filter" autocomplete="off" placeholder="Try &quot;Copilot&quot; or &quot;Court&quot;" aria-controls="tools-tbody">
+        </div>
+        <div>
+          <span class="filter-group-label" id="status-filter-label">Status</span>
+          <div class="chip-row" role="group" aria-labelledby="status-filter-label">
+            <button type="button" class="chip" data-status-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-status-filter="available" aria-pressed="false">Available now</button>
+            <button type="button" class="chip" data-status-filter="pilot" aria-pressed="false">Pilot</button>
+            <button type="button" class="chip" data-status-filter="lob" aria-pressed="false">Line-of-business apps</button>
+          </div>
+        </div>
+      </div>
+      <p class="filter-count" id="tool-count" aria-live="polite"></p>
       <div class="table-wrap" role="region" aria-labelledby="tools-caption" tabindex="0">
         <table>
           <caption id="tools-caption">County-supported AI tools</caption>
@@ -75,8 +113,8 @@
               <th scope="col">Who pays</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
+          <tbody id="tools-tbody">
+            <tr id="tool-microsoft-copilot-chat" data-status="available">
               <th scope="row">Microsoft Copilot Chat</th>
               <td><span class="status status--live">Available now</span></td>
               <td>County-wide. <span class="placeholder">[TO FILL IN: any role limits]</span></td>
@@ -84,7 +122,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-microsoft-copilot-365" data-status="pilot">
               <th scope="row">Microsoft Copilot 365</th>
               <td><span class="status status--pilot">Pilot</span></td>
               <td><span class="placeholder">[TO FILL IN: pilot departments and roles]</span></td>
@@ -92,7 +130,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-openai-chatgpt-with-codex" data-status="pilot">
               <th scope="row">OpenAI ChatGPT with Codex</th>
               <td><span class="status status--pilot">Pilot</span></td>
               <td><span class="placeholder">[TO FILL IN: pilot departments and roles]</span></td>
@@ -100,7 +138,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-claude" data-status="pilot">
               <th scope="row">Claude</th>
               <td><span class="status status--pilot">Pilot</span></td>
               <td><span class="placeholder">[TO FILL IN: pilot departments and roles]</span></td>
@@ -108,7 +146,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-rag-capability" data-status="pilot">
               <th scope="row">RAG capability <span class="muted">(AI that answers using a set of County documents)</span></th>
               <td><span class="status status--pilot">Pilot</span></td>
               <td><span class="placeholder">[TO FILL IN: pilot departments and roles]</span></td>
@@ -116,7 +154,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-court-transcription" data-status="lob">
               <th scope="row">Court Transcription</th>
               <td><span class="status status--live">Active line-of-business app</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
@@ -124,7 +162,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-hhs-call-center" data-status="lob">
               <th scope="row">HHS Call Center</th>
               <td><span class="status status--live">Active line-of-business app</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
@@ -132,7 +170,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-sheriff-s-office-application" data-status="lob">
               <th scope="row">Sheriff's Office application</th>
               <td><span class="status status--live">Active line-of-business app</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
@@ -140,7 +178,7 @@
               <td><span class="placeholder">[TO FILL IN]</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
             </tr>
-            <tr>
+            <tr id="tool-prosecutor-s-office-application" data-status="lob">
               <th scope="row">Prosecutor's Office application</th>
               <td><span class="status status--live">Active line-of-business app</span></td>
               <td><span class="placeholder">[TO FILL IN]</span></td>
@@ -209,96 +247,143 @@
     </div>
   </section>
 
-  <!-- Source: Source 3, AI Review Framework from the San José AI Handbook. The [FC] reviewing office is a placeholder. -->
+  <!-- Source: Source 3, AI Review Framework from the San José AI Handbook. The [FC] reviewing office is a placeholder. Branches show what the source says happens at each decision: "is it AI?", the three risk levels, public engagement for high-risk or public-interest systems, and the approve / revise / reject outcomes of final review. -->
   <section class="section section--gray" id="review-framework" aria-labelledby="framework-title">
     <div class="container">
       <h2 id="framework-title">AI Review Framework</h2>
       <div class="callout">
-        <p class="callout-title"><span class="material-symbols-rounded" aria-hidden="true">info</span>This is for buying or adopting a new AI system</p>
-        <p>It is <strong>not</strong> for everyday chatbot use. For daily use of approved tools, see <a href="best-practices.html">Best Practices</a>.</p>
+        <p class="callout-title"><span class="material-symbols-rounded" aria-hidden="true">info</span>For buying or adopting a new AI system</p>
+        <p>This is <strong>not</strong> for everyday chatbot use. For daily use of approved tools, see <a href="best-practices.html">Best Practices</a>. Reviews are run by <span class="placeholder">[TO FILL IN: County office that conducts AI reviews]</span>.</p>
       </div>
-      <p>Reviews are run by: <span class="placeholder">[TO FILL IN: County office that conducts AI reviews]</span></p>
 
-      <ol class="flow" aria-label="AI Review Framework steps">
-        <li>
-          <div class="flow-node flow-node--decision">
-            <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">help</span>First: is the tool AI?</p>
-            <p>It probably is if it uses data to make predictions, recommendations or decisions, if it supports or replaces human decisions, or if it's marketed as "personalized," "tailored" or "adaptive."</p>
-            <p class="muted">If it isn't AI, this framework doesn't apply. If you're not sure, ask <span class="placeholder">[TO FILL IN: review office]</span>.</p>
+      <div class="rf-legend" aria-label="Who does each step">
+        <strong>Who does it:</strong>
+        <span class="who who--dept"><span class="material-symbols-rounded" aria-hidden="true">apartment</span>Your department</span>
+        <span class="who who--vendor"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Vendor</span>
+        <span class="who who--privacy"><span class="material-symbols-rounded" aria-hidden="true">policy</span>Privacy or cybersecurity office</span>
+        <span class="who who--public"><span class="material-symbols-rounded" aria-hidden="true">groups</span>The public</span>
+      </div>
+
+      <ol class="rf" aria-label="AI Review Framework">
+        <!-- Decision: is it AI? -->
+        <li class="rf-row rf-row--exit">
+          <div class="rf-node rf-node--decision">
+            <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">help</span>Start: is the tool AI?</p>
+            <p>Probably, if it uses data to make predictions, recommendations or decisions, supports or replaces human decisions, or is marketed as "personalized," "tailored" or "adaptive."</p>
           </div>
-          <span class="connector-label">Yes, it's AI</span>
-          <span class="connector" aria-hidden="true"></span>
-        </li>
-        <li>
-          <div class="flow-node">
-            <p class="node-title"><span class="step-num">1</span> Proposal</p>
-            <p>A department submits a purchase request that involves AI, or a vendor updates a tool the County already uses.</p>
-          </div>
-          <span class="connector" aria-hidden="true"></span>
-        </li>
-        <li>
-          <div class="flow-node">
-            <p class="node-title"><span class="step-num">2</span> Risk analysis</p>
-            <p>The privacy office rates the risk based on whether affected people can opt out and how serious the possible harm is. If the level is unclear, choose the higher one.</p>
-            <details>
-              <summary>Show the risk levels</summary>
-              <div class="risk-tiers">
-                <div class="risk-tier risk-tier--low"><strong>Low:</strong> opt-in, informational outputs, no automated decisions, and effects that are short-term and reversible.</div>
-                <div class="risk-tier risk-tier--mid"><strong>Medium:</strong> uses identifiable information, people keep the final decision, and there is periodic oversight.</div>
-                <div class="risk-tier risk-tier--high"><strong>High:</strong> compulsory, automated decisions with little oversight and major impact on rights, safety or quality of life, such as employment, healthcare or criminal justice.</div>
-              </div>
-            </details>
-          </div>
-          <span class="connector" aria-hidden="true"></span>
-        </li>
-        <li>
-          <div class="flow-node">
-            <p class="node-title"><span class="step-num">3</span> Assessment</p>
-            <p>The department completes an impact assessment and the vendor completes an AI fact sheet. Lower-risk projects don't need a full review.</p>
-          </div>
-          <span class="connector" aria-hidden="true"></span>
-        </li>
-        <li>
-          <div class="flow-node flow-node--decision">
-            <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">help</span>Is it high risk, or of public interest?</p>
-          </div>
-          <span class="connector" aria-hidden="true"></span>
-          <div class="flow-branches">
-            <div class="flow-branch">
-              <span class="connector-label">Yes</span>
-              <div class="flow-node">
-                <p class="node-title"><span class="step-num">4</span> Public engagement</p>
-                <p>The public is asked for input before the system moves forward.</p>
-              </div>
-            </div>
-            <div class="flow-branch">
-              <span class="connector-label">No</span>
-              <div class="flow-node">
-                <p class="node-title">Skip to step 5</p>
-                <p>Public engagement is only needed for high-risk or public-interest systems.</p>
-              </div>
+          <div class="rf-exit rf-exit--right">
+            <span class="rf-exit-label"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>No</span>
+            <div class="rf-node rf-node--end">
+              <p class="node-title">Framework doesn't apply</p>
+              <p>Not sure? Ask <span class="placeholder">[TO FILL IN: review office]</span>.</p>
             </div>
           </div>
-          <span class="connector" aria-hidden="true"></span>
         </li>
-        <li>
-          <div class="flow-node">
-            <p class="node-title"><span class="step-num">5</span> Final review</p>
-            <p>The privacy and cybersecurity offices approve, reject or ask for changes. Some cases also need approval from elected officials.</p>
+        <li class="rf-center"><span class="rf-down" aria-hidden="true"></span><span class="rf-down-label">Yes, it's AI</span></li>
+
+        <li class="rf-center">
+          <div class="rf-node">
+            <p class="node-title"><span class="step-num">1</span>Proposal</p>
+            <p>A department submits a purchase request involving AI, or a vendor updates a tool the County already uses.</p>
+            <div class="rf-whos"><span class="who who--dept">Department</span><span class="who who--vendor">Vendor</span></div>
           </div>
-          <span class="connector" aria-hidden="true"></span>
+          <span class="rf-down" aria-hidden="true"></span>
         </li>
-        <li>
-          <div class="flow-node">
-            <p class="node-title"><span class="step-num">6</span> Before launch</p>
-            <p>The system is added to the public AI inventory and staff are trained.</p>
+
+        <li class="rf-center">
+          <div class="rf-node rf-node--decision">
+            <p class="node-title"><span class="step-num">2</span>Risk analysis: how risky is it?</p>
+            <p>Rated on whether people can opt out and how serious the possible harm is. <strong>If it's unclear, choose the higher level.</strong></p>
+            <div class="rf-whos"><span class="who who--privacy">Privacy office</span></div>
           </div>
-          <span class="connector" aria-hidden="true"></span>
         </li>
+
         <li>
-          <div class="flow-node">
-            <p class="node-title"><span class="step-num">7</span> Ongoing monitoring</p>
+          <div class="rf-controls" role="group" aria-labelledby="rf-highlight-label">
+            <span class="filter-group-label" id="rf-highlight-label">Highlight a path</span>
+            <div class="chip-row">
+              <button type="button" class="chip" data-rf="all" aria-pressed="true">All paths</button>
+              <button type="button" class="chip" data-rf="low" aria-pressed="false">Low risk</button>
+              <button type="button" class="chip" data-rf="medium" aria-pressed="false">Medium risk</button>
+              <button type="button" class="chip" data-rf="high" aria-pressed="false">High risk</button>
+            </div>
+          </div>
+          <div class="rf-lanes" id="rf-lanes" data-highlight="all">
+            <span class="rf-split" aria-hidden="true"></span>
+            <section class="rf-lane rf-lane--low" aria-label="Low risk path">
+              <span class="rf-lane-head"><strong>Low risk</strong><span>Opt-in, informational outputs, no automated decisions, short-term and reversible effects.</span></span>
+              <div class="rf-node rf-node--good">
+                <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">bolt</span>Lighter review</p>
+                <p>Lower-risk projects don't need the full assessment. Go to final review.</p>
+              </div>
+            </section>
+            <section class="rf-lane rf-lane--medium" aria-label="Medium risk path">
+              <span class="rf-lane-head"><strong>Medium risk</strong><span>Uses identifiable information; people keep the final decision; periodic oversight.</span></span>
+              <div class="rf-node">
+                <p class="node-title"><span class="step-num">3</span>Assessment</p>
+                <p>Department completes an impact assessment. Vendor completes an AI fact sheet.</p>
+                <div class="rf-whos"><span class="who who--dept">Department</span><span class="who who--vendor">Vendor</span></div>
+              </div>
+              <p class="rf-loop"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Of public interest? Add step 4, public engagement.</p>
+            </section>
+            <section class="rf-lane rf-lane--high" aria-label="High risk path">
+              <span class="rf-lane-head"><strong>High risk</strong><span>Compulsory, automated decisions with little oversight and major impact on rights, safety or quality of life.</span></span>
+              <div class="rf-node">
+                <p class="node-title"><span class="step-num">3</span>Assessment</p>
+                <p>Impact assessment plus vendor AI fact sheet.</p>
+                <div class="rf-whos"><span class="who who--dept">Department</span><span class="who who--vendor">Vendor</span></div>
+              </div>
+              <span class="rf-down" aria-hidden="true"></span>
+              <div class="rf-node">
+                <p class="node-title"><span class="step-num">4</span>Public engagement</p>
+                <p>The public weighs in before the system moves forward.</p>
+                <div class="rf-whos"><span class="who who--public">The public</span></div>
+              </div>
+            </section>
+            <span class="rf-merge" aria-hidden="true"></span>
+          </div>
+          <span class="rf-down" aria-hidden="true"></span>
+        </li>
+
+        <!-- Decision: final review, with two side exits -->
+        <li class="rf-row rf-row--exit">
+          <div class="rf-node rf-node--decision">
+            <p class="node-title"><span class="step-num">5</span>Final review: approved?</p>
+            <p>Some cases also need approval from elected officials.</p>
+            <div class="rf-whos"><span class="who who--privacy">Privacy and cybersecurity offices</span></div>
+          </div>
+          <div class="rf-exit rf-exit--left">
+            <span class="rf-exit-label"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Rejected</span>
+            <div class="rf-node rf-node--end-warn">
+              <p class="node-title">Not adopted</p>
+              <p>The system isn't used.</p>
+            </div>
+          </div>
+          <div class="rf-exit rf-exit--right">
+            <span class="rf-exit-label"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>Revisions requested</span>
+            <div class="rf-node rf-node--end">
+              <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">replay</span>Revise and resubmit</p>
+              <p>The department makes changes and goes back to final review.</p>
+            </div>
+          </div>
+        </li>
+        <li class="rf-center"><span class="rf-down" aria-hidden="true"></span><span class="rf-down-label">Approved</span></li>
+
+        <li class="rf-center">
+          <div class="rf-node">
+            <p class="node-title"><span class="step-num">6</span>Before launch</p>
+            <p>The system is added to the public AI inventory, and staff are trained.</p>
+            <div class="rf-whos"><span class="who who--dept">Department</span></div>
+          </div>
+          <span class="rf-down" aria-hidden="true"></span>
+        </li>
+
+        <li class="rf-center">
+          <div class="rf-node rf-node--good">
+            <p class="node-title"><span class="step-num">7</span>Ongoing monitoring</p>
             <p>The department submits a short usage report every year.</p>
+            <div class="rf-whos"><span class="who who--dept">Department</span></div>
+            <p class="rf-loop"><span class="material-symbols-rounded" aria-hidden="true">autorenew</span>If the vendor updates the tool, the review starts again at step 1.</p>
           </div>
         </li>
       </ol>
@@ -335,5 +420,7 @@
       <p class="footer-bottom">This site is an extension of the [FILLER] County website.</p>
     </div>
   </footer>
+
+  <a class="back-to-top" href="#top"><span class="material-symbols-rounded" aria-hidden="true">arrow_upward</span>Back to top</a>
 </body>
 </html>
