@@ -16,7 +16,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). Logo is a placeholder box by design. -->
+  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). The search bar expands when clicked. Logo is a placeholder box by design. -->
   <div class="sticky-top" id="top">
     <header class="site-header">
       <div class="container header-inner">
@@ -33,33 +33,31 @@
         <li><a href="contact.html">Contact and Help</a></li>
           </ul>
         </nav>
-        <div class="header-actions">
-          <button type="button" class="search-toggle" aria-expanded="false" aria-controls="search-panel">
-            <span class="material-symbols-rounded" aria-hidden="true">search</span><span class="btn-text">Search</span><span class="visually-hidden"> this site</span>
-          </button>
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-            <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
-          </button>
-        </div>
-      </div>
-      <div class="search-panel" id="search-panel" hidden>
-        <div class="container">
+        <div class="header-search" id="header-search">
           <form role="search" class="search-form" action="#" aria-label="Site search">
-            <label for="site-search">Search all AI 101 pages</label>
-            <div class="search-row">
-              <input type="search" id="site-search" autocomplete="off" placeholder="Try &quot;cite&quot;, &quot;Copilot&quot; or &quot;sensitive data&quot;" aria-describedby="search-status" aria-controls="search-results">
-              <button type="button" class="btn btn-secondary search-close">Close</button>
-            </div>
+            <label for="site-search" class="visually-hidden">Search all AI 101 pages</label>
+            <span class="material-symbols-rounded search-icon" aria-hidden="true">search</span>
+            <input type="search" id="site-search" autocomplete="off" placeholder="Search" aria-describedby="search-status" aria-controls="search-results">
+          </form>
+          <div class="search-dropdown" id="search-dropdown" hidden>
             <p class="search-status" id="search-status" aria-live="polite"></p>
             <ul class="search-results" id="search-results"></ul>
-          </form>
+          </div>
         </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+        </button>
       </div>
     </header>
-    <nav class="jump-bar" aria-label="Jump to sections">
-      <div class="container jump-inner">
-        <span class="jump-label"><span class="material-symbols-rounded" aria-hidden="true">low_priority</span><span class="jump-text">Jump to sections</span><span class="visually-hidden">:</span></span>
-        <ul class="jump-list">
+    <!-- "Jump to sections" for phones and narrow windows (the left sidebar takes over on wide screens) -->
+    <nav class="jump-mobile" aria-label="Jump to sections">
+      <div class="container">
+        <button type="button" class="jump-toggle" aria-expanded="false" aria-controls="jump-mobile-list">
+          <span class="material-symbols-rounded" aria-hidden="true">toc</span>
+          <span class="jump-toggle-text">Jump to sections<span class="jump-current"></span></span>
+          <span class="material-symbols-rounded jump-caret" aria-hidden="true">expand_more</span>
+        </button>
+        <ul class="jump-mobile-list" id="jump-mobile-list" hidden>
           <li><a href="#why">Why this matters</a></li>
           <li><a href="#who">Who it's for</a></li>
           <li><a href="#risk-matrix">How risky is my AI use?</a></li>
@@ -68,6 +66,20 @@
       </div>
     </nav>
   </div>
+
+  <div class="page-layout">
+    <!-- "Jump to sections" sidebar: same links as the phone version above -->
+    <aside class="jump-aside">
+      <nav class="jump-side" aria-labelledby="jump-side-title">
+        <p class="jump-side-title" id="jump-side-title"><span class="material-symbols-rounded" aria-hidden="true">toc</span>Jump to sections</p>
+        <ul>
+          <li><a href="#why">Why this matters</a></li>
+          <li><a href="#who">Who it's for</a></li>
+          <li><a href="#risk-matrix">How risky is my AI use?</a></li>
+          <li><a href="#get-started">Where do I get started?</a></li>
+        </ul>
+      </nav>
+    </aside>
 
 <main id="main">
 
@@ -125,97 +137,83 @@
   <section class="section section--gray" id="risk-matrix" aria-labelledby="risk-title">
     <div class="container">
       <h2 id="risk-title">How risky is my AI use?</h2>
-      <p class="section-intro">Two things decide the risk level: how sensitive the information is (<strong>exposure</strong>) and how much harm a mistake could cause (<strong>impact</strong>). Select a square to see what to do. When the two factors differ, treat the use as the higher level.</p>
+      <p class="section-intro">Two things decide the risk level of any AI task: how sensitive the information is, and how much harm a mistake could cause. Learn what counts as low, mid and high for each, then find your task in the examples below.</p>
 
-      <div class="risk-matrix">
-        <div class="matrix-panel">
-          <div class="matrix-grid" role="group" aria-label="Risk matrix. Rows are adverse impact, columns are information exposure.">
-            <span class="matrix-corner" aria-hidden="true"></span>
-            <span class="matrix-col" aria-hidden="true">Low</span>
-            <span class="matrix-col" aria-hidden="true">Mid</span>
-            <span class="matrix-col" aria-hidden="true">High</span>
-
-            <span class="matrix-axis-y" aria-hidden="true">Impact ↑</span>
-            <span class="matrix-row" aria-hidden="true">High</span>
-            <button type="button" class="matrix-cell" data-level="high" data-exposure="Low" data-impact="High" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">warning</span>High<span class="visually-hidden">: low exposure, high impact</span></button>
-            <button type="button" class="matrix-cell" data-level="high" data-exposure="Mid" data-impact="High" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">warning</span>High<span class="visually-hidden">: mid exposure, high impact</span></button>
-            <button type="button" class="matrix-cell" data-level="high" data-exposure="High" data-impact="High" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">warning</span>High<span class="visually-hidden">: high exposure, high impact</span></button>
-
-            <span class="matrix-row" aria-hidden="true">Mid</span>
-            <button type="button" class="matrix-cell" data-level="mid" data-exposure="Low" data-impact="Mid" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">error</span>Mid<span class="visually-hidden">: low exposure, mid impact</span></button>
-            <button type="button" class="matrix-cell" data-level="mid" data-exposure="Mid" data-impact="Mid" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">error</span>Mid<span class="visually-hidden">: mid exposure, mid impact</span></button>
-            <button type="button" class="matrix-cell" data-level="high" data-exposure="High" data-impact="Mid" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">warning</span>High<span class="visually-hidden">: high exposure, mid impact</span></button>
-
-            <span class="matrix-row" aria-hidden="true">Low</span>
-            <button type="button" class="matrix-cell" data-level="low" data-exposure="Low" data-impact="Low" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Low<span class="visually-hidden">: low exposure, low impact</span></button>
-            <button type="button" class="matrix-cell" data-level="mid" data-exposure="Mid" data-impact="Low" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">error</span>Mid<span class="visually-hidden">: mid exposure, low impact</span></button>
-            <button type="button" class="matrix-cell" data-level="high" data-exposure="High" data-impact="Low" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">warning</span>High<span class="visually-hidden">: high exposure, low impact</span></button>
-
-            <span class="matrix-corner" aria-hidden="true"></span>
-            <span class="matrix-axis-x" aria-hidden="true">Information exposure →</span>
+      <h3 class="subhead"><span class="step-num">1</span>Know the two factors</h3>
+      <div class="factor-grid">
+        <article class="factor-card">
+          <div class="factor-head">
+            <span class="principle-num"><span class="material-symbols-rounded" aria-hidden="true">database</span></span>
+            <div><h4>Information exposure</h4><p>How sensitive is what you put into the tool?</p></div>
           </div>
-          <div class="matrix-legend" aria-hidden="true">
-            <span><i class="swatch swatch--low"></i>Low risk</span>
-            <span><i class="swatch swatch--mid"></i>Mid risk</span>
-            <span><i class="swatch swatch--high"></i>High risk</span>
+          <dl class="level-list">
+            <div class="level-row"><dt><span class="risk-badge risk-badge--low">Low</span></dt><dd>Nothing that identifies a person and nothing confidential.</dd></div>
+            <div class="level-row"><dt><span class="risk-badge risk-badge--mid">Mid</span></dt><dd>Personal information, such as a name, birth date or email, or confidential business information.</dd></div>
+            <div class="level-row"><dt><span class="risk-badge risk-badge--high">High</span></dt><dd>Highly sensitive data, such as credit card numbers, bank accounts or Social Security numbers.</dd></div>
+          </dl>
+        </article>
+        <article class="factor-card">
+          <div class="factor-head">
+            <span class="principle-num"><span class="material-symbols-rounded" aria-hidden="true">crisis_alert</span></span>
+            <div><h4>Adverse impact</h4><p>How much harm could a mistake in the output cause?</p></div>
           </div>
-          <div class="accordion">
-            <details>
-              <summary>What counts as low, mid or high?</summary>
-              <div class="answer">
-                <p><strong>Information exposure.</strong> Low: nothing identifying or confidential. Mid: personal information such as a name, birth date or email, or confidential business information. High: very sensitive data such as credit card numbers, bank accounts or Social Security numbers.</p>
-                <p><strong>Adverse impact.</strong> Low: internal messages, documentation, brainstorming. Mid: official documents or messages that need a lot of editing. High: false statements, denying due process (such as resource, hiring or purchasing decisions), or serious security or legal risk.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-        <div class="card matrix-result" id="matrix-result" aria-live="polite">
-          <div class="result-band"><h3><span class="material-symbols-rounded" aria-hidden="true">touch_app</span>Pick a square</h3></div>
-          <div class="result-body">
-            <p>Choose a square in the matrix to see its risk level and exactly what you should do.</p>
-            <p class="muted">Tip: start with the kind of information you'll type into the tool, then think about who will see the result.</p>
-          </div>
-        </div>
+          <dl class="level-list">
+            <div class="level-row"><dt><span class="risk-badge risk-badge--low">Low</span></dt><dd>Internal messages, documentation or brainstorming.</dd></div>
+            <div class="level-row"><dt><span class="risk-badge risk-badge--mid">Mid</span></dt><dd>Official documents or messages that need a lot of editing.</dd></div>
+            <div class="level-row"><dt><span class="risk-badge risk-badge--high">High</span></dt><dd>False statements, denying due process (such as resource, hiring or purchasing decisions), or serious security or legal risk.</dd></div>
+          </dl>
+        </article>
+      </div>
+      <div class="callout combine-callout">
+        <p class="callout-title"><span class="material-symbols-rounded" aria-hidden="true">join</span>Put them together: the higher one wins</p>
+        <p>If your two factors land at different levels, treat the task as the higher level. For example, public information (low exposure) used to screen job applicants (high impact) is a <strong>high-risk</strong> use.</p>
       </div>
 
-      <div class="examples-block">
-        <h3 id="risk-examples">Example use cases by risk level</h3>
-        <div class="tablist" role="tablist" aria-label="Risk level examples">
-          <button type="button" role="tab" class="tab" id="tab-low" aria-selected="true" aria-controls="panel-low">Low risk</button>
-          <button type="button" role="tab" class="tab" id="tab-mid" aria-selected="false" aria-controls="panel-mid" tabindex="-1">Mid risk</button>
-          <button type="button" role="tab" class="tab" id="tab-high" aria-selected="false" aria-controls="panel-high" tabindex="-1">High risk</button>
-        </div>
-        <div class="tabpanel" role="tabpanel" id="panel-low" aria-labelledby="tab-low" tabindex="0">
-          <div class="todo-banner"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><p><strong>What to do:</strong> Draft freely, then fact-check and edit before any public use.</p></div>
-          <ul class="example-grid">
-            <li><span class="material-symbols-rounded" aria-hidden="true">mail</span><span>Drafting messages to staff and trusted partners. Don't paste live email threads into the tool.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">list_alt</span><span>Outlines and speaker notes that won't be officially released.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">menu_book</span><span>Learning from a public document.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">lightbulb</span><span>Brainstorming names, getting plain-language explanations, or finding the right word.</span></li>
-          </ul>
-        </div>
-        <div class="tabpanel" role="tabpanel" id="panel-mid" aria-labelledby="tab-mid" tabindex="0" hidden>
-          <div class="todo-banner todo-banner--mid"><span class="material-symbols-rounded" aria-hidden="true">error</span><p><strong>What to do:</strong> Check tone and wording against County style, cite a verifiable source for every fact, and never enter prohibited information.</p></div>
-          <ul class="example-grid">
-            <li><span class="material-symbols-rounded" aria-hidden="true">description</span><span>Memos and public-facing documents. These get a high-risk-level review.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">request_quote</span><span>RFPs and vendor materials. Keep non-public requirements out of your prompts.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">campaign</span><span>Ads and social media posts.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">work</span><span>Job postings, written in neutral, inclusive language.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">image</span><span>Images and video for illustration only, never to show historical events, with the citation built in.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">translate</span><span>Translations, checked by a fluent speaker.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">slideshow</span><span>Presentation slides.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">code</span><span>Programming. Review and test code before using it, and check it for security holes.</span></li>
-          </ul>
-        </div>
-        <div class="tabpanel tabpanel--high" role="tabpanel" id="panel-high" aria-labelledby="tab-high" tabindex="0" hidden>
-          <div class="todo-banner todo-banner--high"><span class="material-symbols-rounded level-high" aria-hidden="true">warning</span><p><strong class="level-high">What to do:</strong> Generally prohibited unless IT approves. If approved, several people must review the work thoroughly before it is final.</p></div>
-          <ul class="example-grid">
-            <li><span class="material-symbols-rounded" aria-hidden="true">person_search</span><span>Evaluating applicants, proposals or employees.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">gavel</span><span>Sensitive decisions about health plans, bail, convictions or program admission. AI can help with wording, but a person must make the evaluation.</span></li>
-            <li><span class="material-symbols-rounded" aria-hidden="true">record_voice_over</span><span>Creating voice or audio that copies a real person's voice.</span></li>
-          </ul>
-          <p class="examples-link"><a href="best-practices.html#approval-flow">Check a specific use case with the approval flowchart</a></p>
-        </div>
+      <h3 class="subhead" id="risk-examples"><span class="step-num">2</span>Find your task: what to do at each level</h3>
+      <div class="level-cards">
+        <article class="level-card level-card--low">
+          <div class="level-card-head"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span><h4>Low risk</h4></div>
+          <div class="level-card-body">
+            <p class="level-todo"><strong>What to do:</strong> Draft freely, then fact-check and edit before any public use.</p>
+            <p class="level-examples-title">Examples</p>
+            <ul class="icon-list">
+              <li><span class="material-symbols-rounded" aria-hidden="true">mail</span><span>Messages to staff and trusted partners. Don't paste live email threads.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">list_alt</span><span>Outlines and speaker notes that won't be officially released.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">menu_book</span><span>Learning from a public document.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">lightbulb</span><span>Brainstorming names, plain-language explanations, finding the right word.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="level-card level-card--mid">
+          <div class="level-card-head"><span class="material-symbols-rounded" aria-hidden="true">error</span><h4>Mid risk</h4></div>
+          <div class="level-card-body">
+            <p class="level-todo"><strong>What to do:</strong> Check tone and wording against County style, cite a verifiable source for every fact, and never enter prohibited information.</p>
+            <p class="level-examples-title">Examples</p>
+            <ul class="icon-list">
+              <li><span class="material-symbols-rounded" aria-hidden="true">description</span><span>Memos and public-facing documents (these get a high-risk-level review).</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">request_quote</span><span>RFPs and vendor materials, with non-public requirements kept out.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">campaign</span><span>Ads and social media posts.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">work</span><span>Job postings in neutral, inclusive language.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">image</span><span>Images and video for illustration only, never historical events, with the citation built in.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">translate</span><span>Translations checked by a fluent speaker.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">slideshow</span><span>Presentation slides.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">code</span><span>Code that is reviewed, tested and checked for security holes.</span></li>
+            </ul>
+          </div>
+        </article>
+        <article class="level-card level-card--high">
+          <div class="level-card-head"><span class="material-symbols-rounded" aria-hidden="true">warning</span><h4>High risk</h4></div>
+          <div class="level-card-body">
+            <p class="level-todo"><strong>What to do:</strong> Generally prohibited unless IT approves. If approved, several people must review the work thoroughly before it is final.</p>
+            <p class="level-examples-title">Examples</p>
+            <ul class="icon-list">
+              <li><span class="material-symbols-rounded" aria-hidden="true">person_search</span><span>Evaluating applicants, proposals or employees.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">gavel</span><span>Sensitive decisions about health plans, bail, convictions or program admission. AI may help with wording, but a person must make the evaluation.</span></li>
+              <li><span class="material-symbols-rounded" aria-hidden="true">record_voice_over</span><span>Voice or audio that copies a real person's voice.</span></li>
+            </ul>
+            <p><a href="best-practices.html#approval-flow">Check your use case with the approval flowchart</a></p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -300,6 +298,7 @@
   </section>
 
 </main>
+  </div>
 
   <!-- Shared footer: same on every page -->
   <footer class="site-footer">

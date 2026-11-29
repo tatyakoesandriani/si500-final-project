@@ -16,7 +16,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). Logo is a placeholder box by design. -->
+  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). The search bar expands when clicked. Logo is a placeholder box by design. -->
   <div class="sticky-top" id="top">
     <header class="site-header">
       <div class="container header-inner">
@@ -33,33 +33,31 @@
         <li><a href="contact.html">Contact and Help</a></li>
           </ul>
         </nav>
-        <div class="header-actions">
-          <button type="button" class="search-toggle" aria-expanded="false" aria-controls="search-panel">
-            <span class="material-symbols-rounded" aria-hidden="true">search</span><span class="btn-text">Search</span><span class="visually-hidden"> this site</span>
-          </button>
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-            <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
-          </button>
-        </div>
-      </div>
-      <div class="search-panel" id="search-panel" hidden>
-        <div class="container">
+        <div class="header-search" id="header-search">
           <form role="search" class="search-form" action="#" aria-label="Site search">
-            <label for="site-search">Search all AI 101 pages</label>
-            <div class="search-row">
-              <input type="search" id="site-search" autocomplete="off" placeholder="Try &quot;cite&quot;, &quot;Copilot&quot; or &quot;sensitive data&quot;" aria-describedby="search-status" aria-controls="search-results">
-              <button type="button" class="btn btn-secondary search-close">Close</button>
-            </div>
+            <label for="site-search" class="visually-hidden">Search all AI 101 pages</label>
+            <span class="material-symbols-rounded search-icon" aria-hidden="true">search</span>
+            <input type="search" id="site-search" autocomplete="off" placeholder="Search" aria-describedby="search-status" aria-controls="search-results">
+          </form>
+          <div class="search-dropdown" id="search-dropdown" hidden>
             <p class="search-status" id="search-status" aria-live="polite"></p>
             <ul class="search-results" id="search-results"></ul>
-          </form>
+          </div>
         </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+        </button>
       </div>
     </header>
-    <nav class="jump-bar" aria-label="Jump to sections">
-      <div class="container jump-inner">
-        <span class="jump-label"><span class="material-symbols-rounded" aria-hidden="true">low_priority</span><span class="jump-text">Jump to sections</span><span class="visually-hidden">:</span></span>
-        <ul class="jump-list">
+    <!-- "Jump to sections" for phones and narrow windows (the left sidebar takes over on wide screens) -->
+    <nav class="jump-mobile" aria-label="Jump to sections">
+      <div class="container">
+        <button type="button" class="jump-toggle" aria-expanded="false" aria-controls="jump-mobile-list">
+          <span class="material-symbols-rounded" aria-hidden="true">toc</span>
+          <span class="jump-toggle-text">Jump to sections<span class="jump-current"></span></span>
+          <span class="material-symbols-rounded jump-caret" aria-hidden="true">expand_more</span>
+        </button>
+        <ul class="jump-mobile-list" id="jump-mobile-list" hidden>
           <li><a href="#terms">Key terms</a></li>
           <li><a href="#rules">Rules for County work</a></li>
           <li><a href="#compare">Compare tools</a></li>
@@ -69,6 +67,21 @@
       </div>
     </nav>
   </div>
+
+  <div class="page-layout">
+    <!-- "Jump to sections" sidebar: same links as the phone version above -->
+    <aside class="jump-aside">
+      <nav class="jump-side" aria-labelledby="jump-side-title">
+        <p class="jump-side-title" id="jump-side-title"><span class="material-symbols-rounded" aria-hidden="true">toc</span>Jump to sections</p>
+        <ul>
+          <li><a href="#terms">Key terms</a></li>
+          <li><a href="#rules">Rules for County work</a></li>
+          <li><a href="#compare">Compare tools</a></li>
+          <li><a href="#principles">Principles</a></li>
+          <li><a href="#qa">Questions and answers</a></li>
+        </ul>
+      </nav>
+    </aside>
 
 <main id="main">
 
@@ -266,7 +279,7 @@
           <span class="principle-num"><span class="material-symbols-rounded" aria-hidden="true">visibility_off</span></span>
           <h3>3. Privacy</h3>
           <p>Only enter information ready to be public. Remove personal data from outputs before sharing.</p>
-          <details><summary>Who it's for and where to go</summary><p>Anyone who works with resident, employee or case information.</p><p><a href="index.html#risk-matrix">Risk matrix</a> · <a href="best-practices.html#security">Security and privacy</a></p></details>
+          <details><summary>Who it's for and where to go</summary><p>Anyone who works with resident, employee or case information.</p><p><a href="index.html#risk-matrix">Risk levels</a> · <a href="best-practices.html#security">Security and privacy</a></p></details>
         </article>
         <article class="principle" id="pr-transparency">
           <span class="principle-num"><span class="material-symbols-rounded" aria-hidden="true">campaign</span></span>
@@ -364,6 +377,7 @@
   </section>
 
 </main>
+  </div>
 
   <!-- Shared footer: same on every page -->
   <footer class="site-footer">

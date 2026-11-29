@@ -16,7 +16,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). Logo is a placeholder box by design. -->
+  <!-- Shared header: same on every page. Sticky on screens at least 600px tall (see css/style.css). The search bar expands when clicked. Logo is a placeholder box by design. -->
   <div class="sticky-top" id="top">
     <header class="site-header">
       <div class="container header-inner">
@@ -33,33 +33,31 @@
         <li><a href="contact.html">Contact and Help</a></li>
           </ul>
         </nav>
-        <div class="header-actions">
-          <button type="button" class="search-toggle" aria-expanded="false" aria-controls="search-panel">
-            <span class="material-symbols-rounded" aria-hidden="true">search</span><span class="btn-text">Search</span><span class="visually-hidden"> this site</span>
-          </button>
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-            <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
-          </button>
-        </div>
-      </div>
-      <div class="search-panel" id="search-panel" hidden>
-        <div class="container">
+        <div class="header-search" id="header-search">
           <form role="search" class="search-form" action="#" aria-label="Site search">
-            <label for="site-search">Search all AI 101 pages</label>
-            <div class="search-row">
-              <input type="search" id="site-search" autocomplete="off" placeholder="Try &quot;cite&quot;, &quot;Copilot&quot; or &quot;sensitive data&quot;" aria-describedby="search-status" aria-controls="search-results">
-              <button type="button" class="btn btn-secondary search-close">Close</button>
-            </div>
+            <label for="site-search" class="visually-hidden">Search all AI 101 pages</label>
+            <span class="material-symbols-rounded search-icon" aria-hidden="true">search</span>
+            <input type="search" id="site-search" autocomplete="off" placeholder="Search" aria-describedby="search-status" aria-controls="search-results">
+          </form>
+          <div class="search-dropdown" id="search-dropdown" hidden>
             <p class="search-status" id="search-status" aria-live="polite"></p>
             <ul class="search-results" id="search-results"></ul>
-          </form>
+          </div>
         </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+        </button>
       </div>
     </header>
-    <nav class="jump-bar" aria-label="Jump to sections">
-      <div class="container jump-inner">
-        <span class="jump-label"><span class="material-symbols-rounded" aria-hidden="true">low_priority</span><span class="jump-text">Jump to sections</span><span class="visually-hidden">:</span></span>
-        <ul class="jump-list">
+    <!-- "Jump to sections" for phones and narrow windows (the left sidebar takes over on wide screens) -->
+    <nav class="jump-mobile" aria-label="Jump to sections">
+      <div class="container">
+        <button type="button" class="jump-toggle" aria-expanded="false" aria-controls="jump-mobile-list">
+          <span class="material-symbols-rounded" aria-hidden="true">toc</span>
+          <span class="jump-toggle-text">Jump to sections<span class="jump-current"></span></span>
+          <span class="material-symbols-rounded jump-caret" aria-hidden="true">expand_more</span>
+        </button>
+        <ul class="jump-mobile-list" id="jump-mobile-list" hidden>
           <li><a href="#tools-table">Approved tools</a></li>
           <li><a href="#policy">Acceptable Use Policy</a></li>
           <li><a href="#training">Training</a></li>
@@ -68,6 +66,20 @@
       </div>
     </nav>
   </div>
+
+  <div class="page-layout">
+    <!-- "Jump to sections" sidebar: same links as the phone version above -->
+    <aside class="jump-aside">
+      <nav class="jump-side" aria-labelledby="jump-side-title">
+        <p class="jump-side-title" id="jump-side-title"><span class="material-symbols-rounded" aria-hidden="true">toc</span>Jump to sections</p>
+        <ul>
+          <li><a href="#tools-table">Approved tools</a></li>
+          <li><a href="#policy">Acceptable Use Policy</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#review-framework">AI Review Framework</a></li>
+        </ul>
+      </nav>
+    </aside>
 
 <main id="main">
 
@@ -227,27 +239,73 @@
           <p>Includes usage certifications for different levels of access.</p>
         </li>
       </ol>
-      <div class="grid grid--2">
-        <div class="placeholder-block">
-          <p class="placeholder-tag"><span class="material-symbols-rounded" aria-hidden="true">edit_note</span>Recommended LinkedIn Learning courses</p>
-          <ul>
-            <li>[TO FILL IN: course title and link]</li>
-            <li>[TO FILL IN: course title and link]</li>
-            <li>[TO FILL IN: course title and link]</li>
-          </ul>
+      <div class="course-shelf">
+        <div class="course-shelf-head">
+          <h3 id="courses-title">Recommended LinkedIn Learning courses</h3>
+          <p class="course-hint"><span class="material-symbols-rounded" aria-hidden="true">swipe</span>Scroll sideways to see more</p>
         </div>
-        <div class="placeholder-block">
-          <p class="placeholder-tag"><span class="material-symbols-rounded" aria-hidden="true">edit_note</span>County how-to guides (coming soon)</p>
-          <ul>
-            <li>[TO FILL IN: Using AI in Workday]</li>
-            <li>[TO FILL IN: future County guide]</li>
-          </ul>
-        </div>
+        <ul class="course-row" role="region" aria-labelledby="courses-title" tabindex="0">
+          <li class="course-card">
+            <div class="course-thumb" aria-hidden="true">
+              <span class="material-symbols-rounded course-play">play_circle</span>
+              <span class="course-thumb-label">Video thumbnail</span>
+              <span class="course-duration">[length]</span>
+            </div>
+            <div class="course-body">
+              <p class="course-provider">LinkedIn Learning · <span class="placeholder">[level]</span></p>
+              <h4 class="course-title"><span class="placeholder">[TO FILL IN: course 1 title]</span></h4>
+              <p class="course-link"><span class="placeholder">[TO FILL IN: course link]</span></p>
+            </div>
+          </li>
+          <li class="course-card">
+            <div class="course-thumb" aria-hidden="true">
+              <span class="material-symbols-rounded course-play">play_circle</span>
+              <span class="course-thumb-label">Video thumbnail</span>
+              <span class="course-duration">[length]</span>
+            </div>
+            <div class="course-body">
+              <p class="course-provider">LinkedIn Learning · <span class="placeholder">[level]</span></p>
+              <h4 class="course-title"><span class="placeholder">[TO FILL IN: course 2 title]</span></h4>
+              <p class="course-link"><span class="placeholder">[TO FILL IN: course link]</span></p>
+            </div>
+          </li>
+          <li class="course-card">
+            <div class="course-thumb" aria-hidden="true">
+              <span class="material-symbols-rounded course-play">play_circle</span>
+              <span class="course-thumb-label">Video thumbnail</span>
+              <span class="course-duration">[length]</span>
+            </div>
+            <div class="course-body">
+              <p class="course-provider">LinkedIn Learning · <span class="placeholder">[level]</span></p>
+              <h4 class="course-title"><span class="placeholder">[TO FILL IN: course 3 title]</span></h4>
+              <p class="course-link"><span class="placeholder">[TO FILL IN: course link]</span></p>
+            </div>
+          </li>
+          <li class="course-card">
+            <div class="course-thumb" aria-hidden="true">
+              <span class="material-symbols-rounded course-play">play_circle</span>
+              <span class="course-thumb-label">Video thumbnail</span>
+              <span class="course-duration">[length]</span>
+            </div>
+            <div class="course-body">
+              <p class="course-provider">LinkedIn Learning · <span class="placeholder">[level]</span></p>
+              <h4 class="course-title"><span class="placeholder">[TO FILL IN: course 4 title]</span></h4>
+              <p class="course-link"><span class="placeholder">[TO FILL IN: course link]</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="placeholder-block guides-block">
+        <p class="placeholder-tag"><span class="material-symbols-rounded" aria-hidden="true">edit_note</span>County how-to guides (coming soon)</p>
+        <ul>
+          <li>[TO FILL IN: Using AI in Workday]</li>
+          <li>[TO FILL IN: future County guide]</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- Source: Source 3, AI Review Framework from the San José AI Handbook. The [FC] reviewing office is a placeholder. Branches show what the source says happens at each decision: "is it AI?", the three risk levels, public engagement for high-risk or public-interest systems, and the approve / revise / reject outcomes of final review. -->
+  <!-- Source: Source 3, AI Review Framework from the San José AI Handbook. Layout follows the team's reference flowchart (icon circle per step, grouped assessment box, branching risk paths, side exits). The [FC] reviewing office is a placeholder. -->
   <section class="section section--gray" id="review-framework" aria-labelledby="framework-title">
     <div class="container">
       <h2 id="framework-title">AI Review Framework</h2>
@@ -256,7 +314,7 @@
         <p>This is <strong>not</strong> for everyday chatbot use. For daily use of approved tools, see <a href="best-practices.html">Best Practices</a>. Reviews are run by <span class="placeholder">[TO FILL IN: County office that conducts AI reviews]</span>.</p>
       </div>
 
-      <div class="rf-legend" aria-label="Who does each step">
+      <div class="rf-legend">
         <strong>Who does it:</strong>
         <span class="who who--dept"><span class="material-symbols-rounded" aria-hidden="true">apartment</span>Your department</span>
         <span class="who who--vendor"><span class="material-symbols-rounded" aria-hidden="true">storefront</span>Vendor</span>
@@ -264,133 +322,131 @@
         <span class="who who--public"><span class="material-symbols-rounded" aria-hidden="true">groups</span>The public</span>
       </div>
 
-      <ol class="rf" aria-label="AI Review Framework">
-        <!-- Decision: is it AI? -->
-        <li class="rf-row rf-row--exit">
-          <div class="rf-node rf-node--decision">
-            <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">help</span>Start: is the tool AI?</p>
-            <p>Probably, if it uses data to make predictions, recommendations or decisions, supports or replaces human decisions, or is marketed as "personalized," "tailored" or "adaptive."</p>
+      <div class="rf2">
+        <!-- Row 1: is it AI? → proposal → risk analysis -->
+        <div class="rf2-row">
+          <div class="rf2-cell">
+            <span class="rf2-circle rf2-circle--decision"><span class="material-symbols-rounded" aria-hidden="true">help</span></span>
+            <h3 class="rf2-title">Is the tool AI?</h3>
+            <p>Probably, if it uses data to predict, recommend or decide, supports or replaces human decisions, or is sold as "personalized," "tailored" or "adaptive."</p>
+            <p class="rf2-side-exit"><span class="material-symbols-rounded" aria-hidden="true">block</span><span><strong>No:</strong> this framework doesn't apply. Not sure? Ask <span class="placeholder">[TO FILL IN: review office]</span>.</span></p>
+            <span class="rf2-arrow" aria-hidden="true"><span class="rf2-arrow-label">Yes</span></span>
           </div>
-          <div class="rf-exit rf-exit--right">
-            <span class="rf-exit-label"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>No</span>
-            <div class="rf-node rf-node--end">
-              <p class="node-title">Framework doesn't apply</p>
-              <p>Not sure? Ask <span class="placeholder">[TO FILL IN: review office]</span>.</p>
-            </div>
-          </div>
-        </li>
-        <li class="rf-center"><span class="rf-down" aria-hidden="true"></span><span class="rf-down-label">Yes, it's AI</span></li>
-
-        <li class="rf-center">
-          <div class="rf-node">
-            <p class="node-title"><span class="step-num">1</span>Proposal</p>
+          <div class="rf2-cell">
+            <span class="rf2-circle"><span class="material-symbols-rounded" aria-hidden="true">request_quote</span><span class="rf2-num">1</span></span>
+            <h3 class="rf2-title"><span class="visually-hidden">Step 1: </span>Proposal</h3>
             <p>A department submits a purchase request involving AI, or a vendor updates a tool the County already uses.</p>
-            <div class="rf-whos"><span class="who who--dept">Department</span><span class="who who--vendor">Vendor</span></div>
+            <p class="rf-whos"><span class="who who--dept">Department</span><span class="who who--vendor">Vendor</span></p>
+            <span class="rf2-arrow" aria-hidden="true"></span>
           </div>
-          <span class="rf-down" aria-hidden="true"></span>
-        </li>
-
-        <li class="rf-center">
-          <div class="rf-node rf-node--decision">
-            <p class="node-title"><span class="step-num">2</span>Risk analysis: how risky is it?</p>
-            <p>Rated on whether people can opt out and how serious the possible harm is. <strong>If it's unclear, choose the higher level.</strong></p>
-            <div class="rf-whos"><span class="who who--privacy">Privacy office</span></div>
+          <div class="rf2-cell">
+            <span class="rf2-circle rf2-circle--decision"><span class="material-symbols-rounded" aria-hidden="true">shield</span><span class="rf2-num">2</span></span>
+            <h3 class="rf2-title"><span class="visually-hidden">Step 2: </span>Risk analysis</h3>
+            <p>Rated on whether people can opt out and how serious the possible harm is. <strong>If unclear, choose the higher level.</strong></p>
+            <p class="rf-whos"><span class="who who--privacy">Privacy office</span></p>
           </div>
-        </li>
+        </div>
 
-        <li>
-          <div class="rf-controls" role="group" aria-labelledby="rf-highlight-label">
-            <span class="filter-group-label" id="rf-highlight-label">Highlight a path</span>
-            <div class="chip-row">
-              <button type="button" class="chip" data-rf="all" aria-pressed="true">All paths</button>
-              <button type="button" class="chip" data-rf="low" aria-pressed="false">Low risk</button>
-              <button type="button" class="chip" data-rf="medium" aria-pressed="false">Medium risk</button>
-              <button type="button" class="chip" data-rf="high" aria-pressed="false">High risk</button>
+        <div class="rf2-band rf2-band--split" aria-hidden="true">
+          <span class="rf2-l rf2-l--from3"></span><span class="rf2-l rf2-l--h"></span>
+          <span class="rf2-l rf2-l--to1"></span><span class="rf2-l rf2-l--to2"></span><span class="rf2-l rf2-l--to3"></span>
+        </div>
+        <p class="rf2-band-text"><span class="material-symbols-rounded" aria-hidden="true">call_split</span>The risk level decides which path the project takes:</p>
+
+        <!-- Three separate risk paths -->
+        <div class="rf2-lanes">
+          <section class="rf2-lane rf2-lane--low" aria-labelledby="lane-low">
+            <h3 class="rf2-lane-title" id="lane-low"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Low-risk path</h3>
+            <div class="rf2-lane-body">
+              <p class="rf2-lane-desc">Opt-in, informational outputs, no automated decisions, short-term and reversible effects.</p>
+              <div class="rf2-node">
+                <span class="rf2-circle rf2-circle--sm"><span class="material-symbols-rounded" aria-hidden="true">bolt</span></span>
+                <h4 class="rf2-title">Lighter review</h4>
+                <p>No full assessment needed.</p>
+              </div>
+              <p class="rf2-next"><span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span>To final review</p>
             </div>
-          </div>
-          <div class="rf-lanes" id="rf-lanes" data-highlight="all">
-            <span class="rf-split" aria-hidden="true"></span>
-            <section class="rf-lane rf-lane--low" aria-label="Low risk path">
-              <span class="rf-lane-head"><strong>Low risk</strong><span>Opt-in, informational outputs, no automated decisions, short-term and reversible effects.</span></span>
-              <div class="rf-node rf-node--good">
-                <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">bolt</span>Lighter review</p>
-                <p>Lower-risk projects don't need the full assessment. Go to final review.</p>
+          </section>
+          <section class="rf2-lane rf2-lane--mid" aria-labelledby="lane-mid">
+            <h3 class="rf2-lane-title" id="lane-mid"><span class="material-symbols-rounded" aria-hidden="true">error</span>Medium-risk path</h3>
+            <div class="rf2-lane-body">
+              <p class="rf2-lane-desc">Uses identifiable information, people keep the final decision, periodic oversight.</p>
+              <div class="rf2-group">
+                <p class="rf2-group-title"><span class="rf2-num rf2-num--inline">3</span>Assessment</p>
+                <div class="rf2-group-items">
+                  <div class="rf2-mini"><span class="rf2-circle rf2-circle--sm"><span class="material-symbols-rounded" aria-hidden="true">checklist</span></span><p><strong>Impact assessment</strong><br>by the department</p></div>
+                  <div class="rf2-mini"><span class="rf2-circle rf2-circle--sm"><span class="material-symbols-rounded" aria-hidden="true">content_paste_search</span></span><p><strong>AI fact sheet</strong><br>by the vendor</p></div>
+                </div>
               </div>
-            </section>
-            <section class="rf-lane rf-lane--medium" aria-label="Medium risk path">
-              <span class="rf-lane-head"><strong>Medium risk</strong><span>Uses identifiable information; people keep the final decision; periodic oversight.</span></span>
-              <div class="rf-node">
-                <p class="node-title"><span class="step-num">3</span>Assessment</p>
-                <p>Department completes an impact assessment. Vendor completes an AI fact sheet.</p>
-                <div class="rf-whos"><span class="who who--dept">Department</span><span class="who who--vendor">Vendor</span></div>
+              <p class="rf2-optional"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Of public interest? Add step 4, public engagement.</p>
+              <p class="rf2-next"><span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span>To final review</p>
+            </div>
+          </section>
+          <section class="rf2-lane rf2-lane--high" aria-labelledby="lane-high">
+            <h3 class="rf2-lane-title" id="lane-high"><span class="material-symbols-rounded" aria-hidden="true">warning</span>High-risk path</h3>
+            <div class="rf2-lane-body">
+              <p class="rf2-lane-desc">Compulsory, automated decisions with little oversight and major impact on rights, safety or quality of life.</p>
+              <div class="rf2-group">
+                <p class="rf2-group-title"><span class="rf2-num rf2-num--inline">3</span>Assessment</p>
+                <div class="rf2-group-items">
+                  <div class="rf2-mini"><span class="rf2-circle rf2-circle--sm"><span class="material-symbols-rounded" aria-hidden="true">checklist</span></span><p><strong>Impact assessment</strong><br>by the department</p></div>
+                  <div class="rf2-mini"><span class="rf2-circle rf2-circle--sm"><span class="material-symbols-rounded" aria-hidden="true">content_paste_search</span></span><p><strong>AI fact sheet</strong><br>by the vendor</p></div>
+                </div>
               </div>
-              <p class="rf-loop"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Of public interest? Add step 4, public engagement.</p>
-            </section>
-            <section class="rf-lane rf-lane--high" aria-label="High risk path">
-              <span class="rf-lane-head"><strong>High risk</strong><span>Compulsory, automated decisions with little oversight and major impact on rights, safety or quality of life.</span></span>
-              <div class="rf-node">
-                <p class="node-title"><span class="step-num">3</span>Assessment</p>
-                <p>Impact assessment plus vendor AI fact sheet.</p>
-                <div class="rf-whos"><span class="who who--dept">Department</span><span class="who who--vendor">Vendor</span></div>
-              </div>
-              <span class="rf-down" aria-hidden="true"></span>
-              <div class="rf-node">
-                <p class="node-title"><span class="step-num">4</span>Public engagement</p>
+              <span class="rf2-down" aria-hidden="true"></span>
+              <div class="rf2-node">
+                <span class="rf2-circle rf2-circle--sm"><span class="material-symbols-rounded" aria-hidden="true">groups</span><span class="rf2-num">4</span></span>
+                <h4 class="rf2-title">Public engagement</h4>
                 <p>The public weighs in before the system moves forward.</p>
-                <div class="rf-whos"><span class="who who--public">The public</span></div>
               </div>
-            </section>
-            <span class="rf-merge" aria-hidden="true"></span>
-          </div>
-          <span class="rf-down" aria-hidden="true"></span>
-        </li>
-
-        <!-- Decision: final review, with two side exits -->
-        <li class="rf-row rf-row--exit">
-          <div class="rf-node rf-node--decision">
-            <p class="node-title"><span class="step-num">5</span>Final review: approved?</p>
-            <p>Some cases also need approval from elected officials.</p>
-            <div class="rf-whos"><span class="who who--privacy">Privacy and cybersecurity offices</span></div>
-          </div>
-          <div class="rf-exit rf-exit--left">
-            <span class="rf-exit-label"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>Rejected</span>
-            <div class="rf-node rf-node--end-warn">
-              <p class="node-title">Not adopted</p>
-              <p>The system isn't used.</p>
+              <p class="rf2-next"><span class="material-symbols-rounded" aria-hidden="true">arrow_downward</span>To final review</p>
             </div>
-          </div>
-          <div class="rf-exit rf-exit--right">
-            <span class="rf-exit-label"><span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>Revisions requested</span>
-            <div class="rf-node rf-node--end">
-              <p class="node-title"><span class="material-symbols-rounded" aria-hidden="true">replay</span>Revise and resubmit</p>
-              <p>The department makes changes and goes back to final review.</p>
+          </section>
+        </div>
+
+        <div class="rf2-band rf2-band--merge" aria-hidden="true">
+          <span class="rf2-l rf2-l--from1"></span><span class="rf2-l rf2-l--from2"></span><span class="rf2-l rf2-l--from3"></span>
+          <span class="rf2-l rf2-l--h"></span><span class="rf2-l rf2-l--to1"></span>
+        </div>
+        <p class="rf2-band-text"><span class="material-symbols-rounded" aria-hidden="true">merge</span>All three paths meet at final review:</p>
+
+        <!-- Row 3: final review → before launch → monitoring -->
+        <div class="rf2-row">
+          <div class="rf2-cell">
+            <span class="rf2-circle rf2-circle--decision"><span class="material-symbols-rounded" aria-hidden="true">rule</span><span class="rf2-num">5</span></span>
+            <h3 class="rf2-title"><span class="visually-hidden">Step 5: </span>Final review</h3>
+            <p>The privacy and cybersecurity offices decide. Some cases also need elected officials' approval.</p>
+            <p class="rf-whos"><span class="who who--privacy">Privacy and cybersecurity offices</span></p>
+            <div class="rf2-exits">
+              <div class="rf2-exit rf2-exit--reject"><span class="rf2-circle rf2-circle--xs"><span class="material-symbols-rounded" aria-hidden="true">cancel</span></span><p><strong>Rejected</strong><br>Not adopted</p></div>
+              <div class="rf2-exit"><span class="rf2-circle rf2-circle--xs rf2-circle--plain"><span class="material-symbols-rounded" aria-hidden="true">replay</span></span><p><strong>Revisions</strong><br>Fix and resubmit</p></div>
             </div>
+            <span class="rf2-arrow" aria-hidden="true"><span class="rf2-arrow-label">Approved</span></span>
           </div>
-        </li>
-        <li class="rf-center"><span class="rf-down" aria-hidden="true"></span><span class="rf-down-label">Approved</span></li>
-
-        <li class="rf-center">
-          <div class="rf-node">
-            <p class="node-title"><span class="step-num">6</span>Before launch</p>
-            <p>The system is added to the public AI inventory, and staff are trained.</p>
-            <div class="rf-whos"><span class="who who--dept">Department</span></div>
+          <div class="rf2-cell">
+            <span class="rf2-circle"><span class="material-symbols-rounded" aria-hidden="true">rocket_launch</span><span class="rf2-num">6</span></span>
+            <h3 class="rf2-title"><span class="visually-hidden">Step 6: </span>Before launch</h3>
+            <ol class="rf2-steps">
+              <li>Add the system to the public AI inventory</li>
+              <li>Train staff</li>
+            </ol>
+            <p class="rf-whos"><span class="who who--dept">Department</span></p>
+            <span class="rf2-arrow" aria-hidden="true"></span>
           </div>
-          <span class="rf-down" aria-hidden="true"></span>
-        </li>
-
-        <li class="rf-center">
-          <div class="rf-node rf-node--good">
-            <p class="node-title"><span class="step-num">7</span>Ongoing monitoring</p>
+          <div class="rf2-cell">
+            <span class="rf2-circle"><span class="material-symbols-rounded" aria-hidden="true">query_stats</span><span class="rf2-num">7</span></span>
+            <h3 class="rf2-title"><span class="visually-hidden">Step 7: </span>Ongoing monitoring</h3>
             <p>The department submits a short usage report every year.</p>
-            <div class="rf-whos"><span class="who who--dept">Department</span></div>
-            <p class="rf-loop"><span class="material-symbols-rounded" aria-hidden="true">autorenew</span>If the vendor updates the tool, the review starts again at step 1.</p>
+            <p class="rf-whos"><span class="who who--dept">Department</span></p>
+            <p class="rf2-optional"><span class="material-symbols-rounded" aria-hidden="true">autorenew</span>A vendor update starts the review again at step 1.</p>
           </div>
-        </li>
-      </ol>
+        </div>
+      </div>
     </div>
   </section>
 
 </main>
+  </div>
 
   <!-- Shared footer: same on every page -->
   <footer class="site-footer">

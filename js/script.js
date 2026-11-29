@@ -70,65 +70,6 @@
     });
   });
 
-  /* ---------- 3. Risk matrix (Home) ----------
-     Source: San José Generative AI Guidelines, risk matrix.
-     When the two factors differ, the higher one sets the level
-     (same "choose the higher risk" rule as the AI Review Framework). */
-  var RISK = {
-    low: {
-      name: "Low risk",
-      icon: "check_circle",
-      todo: "Draft freely. Fact-check and edit before anything is used publicly.",
-      tab: "tab-low"
-    },
-    mid: {
-      name: "Mid risk",
-      icon: "error",
-      todo: "Match the County's tone and style, cite a verifiable source for every fact, and never enter prohibited information.",
-      tab: "tab-mid"
-    },
-    high: {
-      name: "High risk",
-      icon: "warning",
-      todo: "Generally prohibited unless IT approves. If approved, several people must review the work thoroughly before it is final.",
-      tab: "tab-high"
-    }
-  };
-
-  var matrixResult = $("#matrix-result");
-  if (matrixResult) {
-    var cells = $all(".matrix-cell");
-    cells.forEach(function (cell) {
-      cell.addEventListener("click", function () {
-        cells.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-        cell.setAttribute("aria-pressed", "true");
-        var level = cell.getAttribute("data-level");
-        var info = RISK[level];
-        var exp = cell.getAttribute("data-exposure");
-        var imp = cell.getAttribute("data-impact");
-        matrixResult.innerHTML = "";
-        var band = el("div", { "class": "result-band result-band--" + level }, [
-          el("h3", null, [icon(info.icon), document.createTextNode(info.name)])
-        ]);
-        var link = el("a", { href: "#risk-examples", text: "See example use cases for this level" });
-        link.addEventListener("click", function () {
-          var tab = document.getElementById(info.tab);
-          if (tab) tab.click();
-        });
-        var body = el("div", { "class": "result-body" }, [
-          el("p", { "class": "result-meta" }, [
-            el("span", { "class": "meta-chip", text: "Exposure: " + exp }),
-            el("span", { "class": "meta-chip", text: "Impact: " + imp })
-          ]),
-          el("p", { html: "<strong>What to do:</strong> " + info.todo }),
-          el("p", null, [link])
-        ]);
-        matrixResult.appendChild(band);
-        matrixResult.appendChild(body);
-      });
-    });
-  }
-
   /* ---------- 4. "Where do I get started?" quiz (Home) ---------- */
   var ROUTES = {
     "exp-new":       { href: "overview.html#terms", label: "Start with plain-language AI terms", page: "AI Overview" },
@@ -140,10 +81,10 @@
     "goal-cite":     { href: "best-practices.html#disclose", label: "Learn how to disclose and cite AI", page: "Best Practices" },
     "goal-buy":      { href: "tools.html#review-framework", label: "Follow the AI Review Framework for new AI systems", page: "Tools and Resources" },
     "goal-other":    { href: "contact.html", label: "Your question is outside what this site covers. Reach out for help.", page: "Contact and Help", outOfScope: true },
-    "data-public":   { href: "index.html#risk-matrix", label: "Confirm your use is low risk with the risk matrix", page: "Home" },
+    "data-public":   { href: "index.html#risk-matrix", label: "Confirm your use is low risk with the risk level guide", page: "Home" },
     "data-personal": { href: "best-practices.html#security", label: "Read the security and privacy guidance", page: "Best Practices" },
     "data-sensitive":{ href: "contact.html", label: "Highly sensitive data needs IT approval first. Contact IT before you start.", page: "Contact and Help", outOfScope: true },
-    "data-unsure":   { href: "index.html#risk-matrix", label: "Use the risk matrix to sort out what kind of information you have", page: "Home" },
+    "data-unsure":   { href: "index.html#risk-matrix", label: "Use the risk level guide to sort out what kind of information you have", page: "Home" },
     "acct-county":   { href: "tools.html#tools-table", label: "Confirm you have access to the tool you plan to use", page: "Tools and Resources" },
     "acct-personal": { href: "best-practices.html#personal-accounts", label: "Read why personal AI accounts shouldn't be used for County work", page: "Best Practices" },
     "acct-unsure":   { href: "tools.html#tools-table", label: "Find out how to check which tools you can use", page: "Tools and Resources" },
@@ -412,29 +353,54 @@
     });
   }
 
-  /* ---------- 9. "Jump to sections" bar: mark the section you're reading ---------- */
-  var jumpLinks = $all(".jump-list a");
+  /* ---------- 9. "Jump to sections": sidebar (wide) and dropdown (narrow) ----------
+     Marks the section you're reading in both lists. */
+  var jumpToggle = $(".jump-toggle");
+  var jumpMobileList = $("#jump-mobile-list");
+  var jumpCurrent = $(".jump-current");
+  function closeJumpMenu(focusToggle) {
+    if (!jumpToggle) return;
+    jumpMobileList.hidden = true;
+    jumpToggle.setAttribute("aria-expanded", "false");
+    if (focusToggle) jumpToggle.focus();
+    setStickyHeight();
+  }
+  if (jumpToggle && jumpMobileList) {
+    jumpToggle.addEventListener("click", function () {
+      var open = jumpMobileList.hidden;
+      jumpMobileList.hidden = !open;
+      jumpToggle.setAttribute("aria-expanded", String(open));
+      setStickyHeight();
+    });
+    $all("a", jumpMobileList).forEach(function (a) {
+      a.addEventListener("click", function () { closeJumpMenu(false); });
+    });
+    jumpMobileList.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeJumpMenu(true);
+    });
+  }
+  var jumpLinks = $all(".jump-side a, .jump-mobile-list a");
   if (jumpLinks.length && "IntersectionObserver" in window) {
-    var byId = {};
-    jumpLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-    var targets = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var ids = [];
+    jumpLinks.forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      if (ids.indexOf(id) < 0) ids.push(id);
+    });
+    var targets = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var visible = {};
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
       var current = null;
       targets.forEach(function (t) { if (!current && visible[t.id]) current = t.id; });
       jumpLinks.forEach(function (a) {
-        if (a === byId[current]) {
-          a.setAttribute("aria-current", "true");
-          var list = a.closest(".jump-list");
-          if (list && list.scrollWidth > list.clientWidth) {
-            list.scrollLeft = a.offsetLeft - list.offsetLeft - 16;
-          }
-        } else {
-          a.removeAttribute("aria-current");
-        }
+        if (current && a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
       });
-    }, { rootMargin: "-35% 0px -55% 0px" });
+      if (jumpCurrent) {
+        var label = current ? $(".jump-mobile-list a[href='#" + current + "']") : null;
+        jumpCurrent.textContent = label ? label.textContent : "";
+      }
+    }, { rootMargin: "-30% 0px -60% 0px" });
     targets.forEach(function (t) { io.observe(t); });
   }
 
@@ -452,16 +418,29 @@
   window.addEventListener("hashchange", openTarget);
   openTarget();
 
-  /* ---------- 11. Site search ----------
+  /* ---------- 11. Site search (expanding bar in the header) ----------
      Uses js/search-index.js (a static list of every section on every page),
      so it works without a server. Update that file when page content changes. */
-  var searchToggle = $(".search-toggle");
-  var searchPanel = $("#search-panel");
+  var searchWrap = $("#header-search");
   var searchInput = $("#site-search");
+  var searchDropdown = $("#search-dropdown");
   var searchResults = $("#search-results");
   var searchStatus = $("#search-status");
+  var headerInner = $(".header-inner");
   var INDEX = window.FC_SEARCH_INDEX || [];
 
+  function openSearch() {
+    searchWrap.classList.add("is-active");
+    headerInner.classList.add("search-active");
+    if (nav && nav.classList.contains("is-open")) { nav.classList.remove("is-open"); navToggle.setAttribute("aria-expanded", "false"); }
+    if (searchInput.value.trim().length) searchDropdown.hidden = false;
+  }
+  function closeSearch(returnFocus) {
+    searchDropdown.hidden = true;
+    searchWrap.classList.remove("is-active");
+    headerInner.classList.remove("search-active");
+    if (returnFocus) searchInput.focus();
+  }
   function escapeHtml(t) {
     return t.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
@@ -484,6 +463,7 @@
   function runSearch() {
     var q = searchInput.value.trim().toLowerCase();
     searchResults.innerHTML = "";
+    searchDropdown.hidden = q.length === 0;
     if (q.length < 2) { searchStatus.textContent = q.length ? "Keep typing…" : ""; return; }
     var words = q.split(/\s+/).filter(Boolean);
     var hits = INDEX.map(function (item) {
@@ -515,34 +495,38 @@
       searchResults.appendChild(el("li", null, [el("a", { href: "contact.html", html: '<span class="result-title">Contact and Help</span><span class="result-snippet">Can\'t find it? Ask a person.</span>' })]));
     }
   }
-  function openSearch() {
-    searchPanel.hidden = false;
-    searchToggle.setAttribute("aria-expanded", "true");
-    if (nav && nav.classList.contains("is-open")) { nav.classList.remove("is-open"); navToggle.setAttribute("aria-expanded", "false"); }
-    searchInput.focus();
-    setStickyHeight();
-  }
-  function closeSearch(returnFocus) {
-    searchPanel.hidden = true;
-    searchToggle.setAttribute("aria-expanded", "false");
-    if (returnFocus) searchToggle.focus();
-    setStickyHeight();
-  }
-  if (searchToggle && searchPanel && searchInput) {
-    searchToggle.addEventListener("click", function () {
-      if (searchPanel.hidden) openSearch(); else closeSearch(true);
-    });
-    $(".search-close", searchPanel).addEventListener("click", function () { closeSearch(true); });
+  if (searchWrap && searchInput) {
+    searchInput.addEventListener("focus", openSearch);
+    searchInput.addEventListener("click", openSearch);
     searchInput.addEventListener("input", runSearch);
-    $(".search-form", searchPanel).addEventListener("submit", function (e) {
+    $(".search-form", searchWrap).addEventListener("submit", function (e) {
       e.preventDefault();
       var first = $("a", searchResults);
       if (first) first.focus();
     });
-    searchPanel.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeSearch(true);
+    searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { var first = $("a", searchResults); if (first) { e.preventDefault(); first.focus(); } }
     });
-    if (navToggle) navToggle.addEventListener("click", function () { if (!searchPanel.hidden) closeSearch(false); setStickyHeight(); });
+    searchWrap.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (searchInput.value) { searchInput.value = ""; runSearch(); searchInput.focus(); }
+        else { closeSearch(false); searchInput.blur(); }
+      }
+    });
+    searchWrap.addEventListener("focusout", function () {
+      setTimeout(function () {
+        if (!searchWrap.contains(document.activeElement)) {
+          searchDropdown.hidden = true;
+          if (!searchInput.value) { searchWrap.classList.remove("is-active"); headerInner.classList.remove("search-active"); }
+        }
+      }, 0);
+    });
+    document.addEventListener("click", function (e) {
+      if (!searchWrap.contains(e.target)) {
+        searchDropdown.hidden = true;
+        if (!searchInput.value && document.activeElement !== searchInput) closeSearch(false);
+      }
+    });
   }
 
   /* ---------- 12. Tools table: search and status filter ---------- */
@@ -603,15 +587,4 @@
     applyQa("all");
   }
 
-  /* ---------- 14. AI Review Framework: highlight a risk path ---------- */
-  var rfLanes = $("#rf-lanes");
-  if (rfLanes) {
-    var rfChips = $all("[data-rf]");
-    rfChips.forEach(function (c) {
-      c.addEventListener("click", function () {
-        rfChips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); });
-        rfLanes.setAttribute("data-highlight", c.getAttribute("data-rf"));
-      });
-    });
-  }
 })();
