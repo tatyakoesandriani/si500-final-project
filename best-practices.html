@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Best Practices | [FILLER] County AI 101</title>
+  <meta name="description" content="How to use AI safely and responsibly at the County: responsible use, approvals, fact-checking, disclosure and environmental impact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared header: same on every page. Logo is a placeholder box by design. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-placeholder" role="img" aria-label="Organization logo placeholder">Organization logo</span>
+        <span class="brand-name">[FILLER] County AI 101</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <div class="container">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overview.html">AI Overview</a></li>
+        <li><a href="tools.html">Tools and Resources</a></li>
+        <li><a href="best-practices.html" aria-current="page">Best Practices</a></li>
+        <li><a href="contact.html">Contact and Help</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+<main id="main">
+
+  <section class="section hero" aria-labelledby="page-title">
+    <div class="container">
+      <span class="eyebrow">Best Practices</span>
+      <h1 id="page-title">Using AI safely and responsibly</h1>
+      <p class="lead">Practical habits for everyday AI use: what to protect, what to avoid, how to check your work and how to say you used AI.</p>
+
+      <!-- Source: San José Generative AI Guidelines, "Baseline rules" (work-specific accounts) and "Other key points" (public records, work email) -->
+      <div class="callout callout--warning" id="personal-accounts" role="note">
+        <p class="callout-title"><span class="material-symbols-rounded" aria-hidden="true">warning</span>Don't use personal AI accounts for County work</p>
+        <p>Use County-approved tools and sign in with your work account. Anything you type into an AI tool for County work can be a public record, even on a personal device, and personal accounts keep that record outside County control. You are also responsible for any vendor terms you agree to.</p>
+        <p><a href="tools.html#tools-table">See County-approved tools</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: [FC] IT department facts (discouraged uses, guidelines); San José Generative AI Guidelines (privacy, equity, accountability, phishing and deepfakes, AI detection tools) -->
+  <section class="section section--gray" id="responsible" aria-labelledby="responsible-title">
+    <div class="container">
+      <h2 id="responsible-title">Responsible use</h2>
+      <p class="section-intro">Four things to keep in mind every time you use AI.</p>
+      <div class="grid grid--4">
+        <article class="card use-card" id="security">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">shield_lock</span>Security and privacy</h3>
+          <ul>
+            <li>Only enter information that's ready to be made public.</li>
+            <li>Don't enter Social Security, bank or credit card numbers unless IT has approved it.</li>
+            <li>Remove personal details from outputs before sharing.</li>
+            <li>Watch for AI-powered phishing and deepfakes.</li>
+          </ul>
+          <a class="stretched" href="#scenario-sensitive">Practice spotting sensitive data</a>
+        </article>
+        <article class="card use-card" id="ethics">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">balance</span>Ethics</h3>
+          <ul>
+            <li>AI can repeat biases about race, sex, gender identity, ability and more.</li>
+            <li>Correct stereotypes and use inclusive language.</li>
+            <li>Don't rely on AI detection tools. They're unreliable and can lead to false accusations.</li>
+          </ul>
+          <a class="stretched" href="overview.html#principles">Read the County's AI principles</a>
+        </article>
+        <article class="card use-card use-card--warning" id="discouraged">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">block</span>Discouraged uses</h3>
+          <p>These are risky or unethical. Avoid them:</p>
+          <ul>
+            <li>Sensitive data (PII, CJIS, HIPAA and judicial)</li>
+            <li>Automated decision-making</li>
+            <li>Biometric identification</li>
+            <li>Emotion analysis</li>
+            <li>Social scoring</li>
+            <li>Behavior manipulation</li>
+            <li>Autonomous weapons systems</li>
+          </ul>
+          <a class="stretched" href="#approval-flow">Check a use case</a>
+        </article>
+        <article class="card use-card" id="human-loop">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">person_check</span>Human in the loop</h3>
+          <ul>
+            <li>A person reviews every output and makes the final decision.</li>
+            <li>You're accountable for any AI content you use.</li>
+            <li>The higher the risk, the more careful your review.</li>
+          </ul>
+          <a class="stretched" href="#check-verify">Practice checking AI output</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Risk matrix" and "Example use cases by risk level"; [FC] IT department facts (discouraged uses) -->
+  <section class="section" id="approval-flow" aria-labelledby="flow-title">
+    <div class="container">
+      <h2 id="flow-title">Will this use case be approved?</h2>
+      <p class="section-intro">Answer a few yes-or-no questions to see where your idea likely falls. This is a guide, not an official approval. Final approval comes from <span class="placeholder">[TO FILL IN: approving office or role]</span>.</p>
+      <div id="decider" aria-live="polite"></div>
+      <noscript>
+        <ol class="flow decider-noscript">
+          <li><div class="flow-node flow-node--decision"><p class="node-title">1. Are you using a County-approved tool with your work account?</p><p>No: stop and switch to an approved tool.</p></div><span class="connector" aria-hidden="true"></span></li>
+          <li><div class="flow-node flow-node--decision"><p class="node-title">2. Is it a discouraged use?</p><p>Yes: not likely to be approved.</p></div><span class="connector" aria-hidden="true"></span></li>
+          <li><div class="flow-node flow-node--decision"><p class="node-title">3. Would you enter highly sensitive information?</p><p>Yes: high risk, prohibited unless IT approves.</p></div><span class="connector" aria-hidden="true"></span></li>
+          <li><div class="flow-node flow-node--decision"><p class="node-title">4. Will AI evaluate people, make a sensitive decision or copy a voice?</p><p>Yes: high risk, prohibited unless IT approves.</p></div><span class="connector" aria-hidden="true"></span></li>
+          <li><div class="flow-node flow-node--decision"><p class="node-title">5. Does it include personal or confidential information, or will it be official or public?</p><p>Yes: mid risk, likely OK with extra care. No: low risk, likely OK.</p></div></li>
+        </ol>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, principles of Accuracy, Privacy and Equity; "When to cite". Scenarios are fictional practice examples written for this site. -->
+  <section class="section section--gray" id="check-verify" aria-labelledby="check-title">
+    <div class="container">
+      <h2 id="check-title">Check and verify</h2>
+      <p class="section-intro">AI can sound sure of itself and still be wrong. Try these short practice scenarios. The examples are made up.</p>
+      <div class="grid grid--2">
+
+        <article class="card scenario" aria-labelledby="sc1-title">
+          <h3 id="sc1-title">Spot the made-up answer</h3>
+          <p>You ask an AI tool about parking rules. It replies:</p>
+          <p class="scenario-quote">"Under County Code Section 14.2.7, residents may park on any street for up to 96 hours."</p>
+          <p>What should you do?</p>
+          <div role="group" aria-labelledby="sc1-title">
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="AI tools can invent laws, section numbers and sources that look real. Never pass on a fact you haven't checked.">Share it. It cites a specific section.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="Asking the AI to confirm its own answer doesn't verify anything. It may just repeat the mistake.">Ask the AI if it's sure.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="true" data-feedback="Check the real County Code or another trusted source. If you can't find it, don't use it. Facts should be credited to a credible source, not to AI.">Look it up in the actual County Code before using it.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="card scenario" id="scenario-sensitive" aria-labelledby="sc2-title">
+          <h3 id="sc2-title">Spot the sensitive data</h3>
+          <p>A coworker wants to paste this into a public chatbot to draft a letter:</p>
+          <p class="scenario-quote">"Write a friendly reminder to Jordan Lee, SSN 123-45-6789, that their benefits renewal is due May 1."</p>
+          <p>What's the problem?</p>
+          <div role="group" aria-labelledby="sc2-title">
+            <button type="button" class="choice" aria-pressed="false" data-correct="true" data-feedback="A Social Security number is highly sensitive, and a name is personal information. Remove both, use a placeholder like [Name], and use a County-approved tool.">It includes a name and a Social Security number.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="The tone is fine. The real issue is the personal and highly sensitive information in the prompt.">The tone is too casual.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="Look again. The name and Social Security number should never go into a public AI tool.">Nothing. It's just a reminder letter.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="card scenario" aria-labelledby="sc3-title">
+          <h3 id="sc3-title">Spot the bias</h3>
+          <p>AI drafts this line for a job posting:</p>
+          <p class="scenario-quote">"We're looking for a young, energetic go-getter to join our team."</p>
+          <p>What should you change?</p>
+          <div role="group" aria-labelledby="sc3-title">
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="Length isn't the problem. Words like &quot;young&quot; can discourage qualified applicants and reflect age bias.">Make it shorter.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="true" data-feedback="Describe the skills and duties instead, using neutral, inclusive language. AI can repeat historical biases, so always read for them.">Remove &quot;young&quot; and describe the actual skills needed.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="It's not ready. &quot;Young&quot; signals age bias. Rewrite it with neutral, skills-based language.">Nothing. It sounds friendly.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+        <article class="card scenario" aria-labelledby="sc4-title">
+          <h3 id="sc4-title">Spot the missing citation</h3>
+          <p>You made an image with AI for a community event flyer and edited it heavily.</p>
+          <p>Do you need to cite AI?</p>
+          <div role="group" aria-labelledby="sc4-title">
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="Images and video always need a citation, even after heavy editing.">No. I edited it enough to make it mine.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="true" data-feedback="Put the citation in the image itself and add alt text saying AI generated it.">Yes, in the image itself and in the alt text.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+            <button type="button" class="choice" aria-pressed="false" data-correct="false" data-feedback="A note somewhere else on the page isn't enough. The citation belongs in the image itself, plus the alt text.">Yes, but only at the bottom of the flyer's back page.<span class="material-symbols-rounded" aria-hidden="true">check_circle</span></button>
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "How to cite generative AI" (when to cite and example citations) -->
+  <section class="section section--dark" id="disclose" aria-labelledby="disclose-title">
+    <div class="container">
+      <h2 id="disclose-title" class="big-rule"><span class="material-symbols-rounded" aria-hidden="true">campaign</span>If you use AI, disclose it.</h2>
+      <h3>When to cite AI</h3>
+      <ul>
+        <li>Content AI made entirely, such as translations, transcripts or chatbot responses.</li>
+        <li>Content that sounds like AI rather than like the County.</li>
+        <li>Any image or video, even after heavy editing. Put the citation in the image itself.</li>
+      </ul>
+      <p>Facts still need a credible source. Credit the source, not the AI.</p>
+      <h3>Example citations</h3>
+      <div class="grid grid--2">
+        <div class="card">
+          <h3>Fully AI-generated, no human review</h3>
+          <p class="cite-example">"This text is generated by AI and may contain errors. Do not use it as an official source."</p>
+        </div>
+        <div class="card">
+          <h3>Drafted by AI, reviewed by a person</h3>
+          <p class="cite-example">"Text drafted with Generative AI, fact-checked by [FILLER] County staff."</p>
+        </div>
+        <div class="card">
+          <h3>Images and video</h3>
+          <p>Put the citation in the image, or in every frame of a video, and add alt text that says AI generated it.</p>
+          <p class="cite-example">Alt text: "AI-generated illustration of a park cleanup event."</p>
+        </div>
+        <div class="card">
+          <h3>Translations no one has checked</h3>
+          <p>In the translated language, say that AI made the translation and it may contain errors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Limiting environmental impact"; Source 4, Goldman Sachs Research (2024); Source 5, Shaolei Ren, OECD.AI (2023) -->
+  <section class="section section--gray" id="environment" aria-labelledby="env-title">
+    <div class="container">
+      <h2 id="env-title">Limit AI's environmental impact</h2>
+      <p class="section-intro">AI runs in large data centers that use a lot of electricity and water. Small habits add up.</p>
+      <div class="grid grid--2">
+        <div class="card">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">eco</span>Encouraged practices</h3>
+          <ul>
+            <li>Use a regular search engine for general questions. Add "-ai" to a Google or Bing search to turn off AI results.</li>
+            <li>Turn off AI features that run by default, such as automatic meeting notes.</li>
+            <li>Write specific, detailed prompts so you need fewer of them.</li>
+            <li>Limit output length or format, for example "respond in five bullet points."</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">bolt</span>Key facts</h3>
+          <ul>
+            <li>One ChatGPT query uses about 2.9 watt-hours of electricity, nearly 10 times a Google search (0.3 watt-hours).<sup><a href="#src-1" aria-label="Source 1">1</a></sup></li>
+            <li>Data center power demand is projected to grow 160% by 2030.<sup><a href="#src-1" aria-label="Source 1">1</a></sup></li>
+            <li>Data centers may grow from about 3% to 8% of total US power demand by 2030.<sup><a href="#src-1" aria-label="Source 1">1</a></sup></li>
+            <li>Running 10 to 50 AI queries uses about 500 milliliters of water, about one bottle, depending on where and when the model runs.<sup><a href="#src-2" aria-label="Source 2">2</a></sup></li>
+            <li>By 2027, global AI demand may need 4.2 to 6.6 billion cubic meters of water withdrawal, more than 4 to 6 Denmarks use in a year.<sup><a href="#src-2" aria-label="Source 2">2</a></sup></li>
+          </ul>
+        </div>
+      </div>
+      <h3>Sources</h3>
+      <ol class="sources">
+        <li id="src-1">Goldman Sachs Research. "Generational Growth: AI, Data Centers and the Coming US Power Surge." 2024. Electricity-per-query figure attributed to the International Energy Agency.</li>
+        <li id="src-2">Shaolei Ren. "How much water does AI consume? The public deserves to know." OECD.AI, 2023.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+  <!-- Shared footer: same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">[FILLER] County AI 101</p>
+          <p>An introduction to using AI safely and responsibly for County work. Guidance changes as AI does, so check back every quarter.</p>
+          <p>Last reviewed: <span class="placeholder">[TO FILL IN: date]</span></p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <p class="footer-title">Pages</p>
+          <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overview.html">AI Overview</a></li>
+        <li><a href="tools.html">Tools and Resources</a></li>
+        <li><a href="best-practices.html">Best Practices</a></li>
+        <li><a href="contact.html">Contact and Help</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer-title">Need help?</p>
+          <p><a href="contact.html">Contact and Help</a></p>
+          <p><a href="index.html#get-started">Where do I get started?</a></p>
+        </div>
+      </div>
+      <p class="footer-bottom">This site is an extension of the [FILLER] County website.</p>
+    </div>
+  </footer>
+</body>
+</html>

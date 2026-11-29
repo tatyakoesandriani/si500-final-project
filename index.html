@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | [FILLER] County AI 101</title>
+  <meta name="description" content="An introduction to using AI safely and responsibly at [FILLER] County.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared header: same on every page. Logo is a placeholder box by design. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-placeholder" role="img" aria-label="Organization logo placeholder">Organization logo</span>
+        <span class="brand-name">[FILLER] County AI 101</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <div class="container">
+        <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="overview.html">AI Overview</a></li>
+        <li><a href="tools.html">Tools and Resources</a></li>
+        <li><a href="best-practices.html">Best Practices</a></li>
+        <li><a href="contact.html">Contact and Help</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+<main id="main">
+
+  <!-- Source: Problem statement and "How might we" statement from the project brief; [FC] IT department facts -->
+  <section class="section hero" aria-labelledby="hero-title">
+    <div class="container">
+      <span class="eyebrow">AI 101</span>
+      <h1 id="hero-title">AI basics for every [FILLER] County employee</h1>
+      <p class="lead">This site is a starting point for using artificial intelligence (AI) at work. It explains what AI is, which tools the County supports, and how to use them safely and responsibly. When you have a question it can't answer, it tells you who to contact.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#get-started"><span class="material-symbols-rounded" aria-hidden="true">quiz</span>Where do I get started?</a>
+        <a class="btn btn-secondary" href="overview.html">Learn the basics</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Purpose of the guidelines"; [FC] IT survey, April to May 2026 -->
+  <section class="section section--dark" aria-labelledby="why-title">
+    <div class="container">
+      <h2 id="why-title">Why this matters</h2>
+      <div class="section-intro">
+        <p>AI can help us work faster, but it has also been used to cause harm, such as spreading fake news, leaking personal data and running phishing scams. Clear, shared guidance helps every department get the benefits while avoiding the risks.</p>
+        <p>These guidelines are part of a County AI governance approach that will keep changing as the technology does. They apply to anyone doing County work. They don't cover personal use on your own time.</p>
+      </div>
+      <h3>What County staff told us</h3>
+      <p>In April and May 2026, IT surveyed staff and got 52 responses from more than 30 departments and offices.</p>
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-number">62%</span> (32) are actively using AI</div>
+        <div class="stat"><span class="stat-number">21%</span> (11) are not using AI</div>
+        <div class="stat"><span class="stat-number">17%</span> (9) are exploring or unsure</div>
+        <div class="stat"><span class="stat-number">73%</span> (38) don't have an AI guideline. Only 27% of departments (14) do.</div>
+      </div>
+      <p>Many departments are waiting on central IT for direction. The most-mentioned tools were ChatGPT (19 mentions) and Microsoft Copilot/M365 (10 mentions). This site is a first step toward giving everyone the same foundation.</p>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Definitions: User" and "Purpose of the guidelines" -->
+  <section class="section" aria-labelledby="who-title">
+    <div class="container">
+      <h2 id="who-title">Who this site is for</h2>
+      <div class="grid grid--2">
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">groups</span>Anyone doing County work</h3>
+          <p>A "user" is anyone who uses generative AI for County work: staff, contractors, interns, fellows, volunteers and anyone else working on the County's behalf.</p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">school</span>Every experience level</h3>
+          <p>Whether you've never opened an AI tool or you use one every day, you'll find something here. Not sure where to begin? <a href="#get-started">Take the short quiz</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Risk matrix", "What to do at each level" and "Example use cases by risk level" -->
+  <section class="section section--gray" id="risk-matrix" aria-labelledby="risk-title">
+    <div class="container">
+      <h2 id="risk-title">How risky is my AI use?</h2>
+      <p class="section-intro">Two things decide the risk level: how sensitive the information is (exposure) and how much harm a mistake could cause (impact). Select a box to see what to do. When the two factors differ, treat the use as the higher level.</p>
+
+      <div class="risk-matrix">
+        <div>
+          <div class="matrix-grid" role="group" aria-label="Risk matrix. Rows are adverse impact, columns are information exposure.">
+            <span class="matrix-axis" aria-hidden="true">Impact ↓ / Exposure →</span>
+            <span class="matrix-axis">Low exposure</span>
+            <span class="matrix-axis">Mid exposure</span>
+            <span class="matrix-axis">High exposure</span>
+
+            <span class="matrix-axis">High impact</span>
+            <button type="button" class="matrix-cell" data-level="high" data-exposure="Low" data-impact="High" aria-pressed="false">High<span class="visually-hidden">: low exposure, high impact</span></button>
+            <button type="button" class="matrix-cell" data-level="high" data-exposure="Mid" data-impact="High" aria-pressed="false">High<span class="visually-hidden">: mid exposure, high impact</span></button>
+            <button type="button" class="matrix-cell" data-level="high" data-exposure="High" data-impact="High" aria-pressed="false">High<span class="visually-hidden">: high exposure, high impact</span></button>
+
+            <span class="matrix-axis">Mid impact</span>
+            <button type="button" class="matrix-cell" data-level="mid" data-exposure="Low" data-impact="Mid" aria-pressed="false">Mid<span class="visually-hidden">: low exposure, mid impact</span></button>
+            <button type="button" class="matrix-cell" data-level="mid" data-exposure="Mid" data-impact="Mid" aria-pressed="false">Mid<span class="visually-hidden">: mid exposure, mid impact</span></button>
+            <button type="button" class="matrix-cell" data-level="high" data-exposure="High" data-impact="Mid" aria-pressed="false">High<span class="visually-hidden">: high exposure, mid impact</span></button>
+
+            <span class="matrix-axis">Low impact</span>
+            <button type="button" class="matrix-cell" data-level="low" data-exposure="Low" data-impact="Low" aria-pressed="false">Low<span class="visually-hidden">: low exposure, low impact</span></button>
+            <button type="button" class="matrix-cell" data-level="mid" data-exposure="Mid" data-impact="Low" aria-pressed="false">Mid<span class="visually-hidden">: mid exposure, low impact</span></button>
+            <button type="button" class="matrix-cell" data-level="high" data-exposure="High" data-impact="Low" aria-pressed="false">High<span class="visually-hidden">: high exposure, low impact</span></button>
+          </div>
+          <div class="matrix-legend" aria-hidden="true">
+            <span><i class="swatch swatch--low"></i>Low</span>
+            <span><i class="swatch swatch--mid"></i>Mid</span>
+            <span><i class="swatch swatch--high"></i>High</span>
+          </div>
+          <details class="accordion">
+            <summary>What counts as low, mid or high?</summary>
+            <div class="answer">
+              <p><strong>Information exposure.</strong> Low: nothing identifying or confidential. Mid: personal information such as a name, birth date or email, or confidential business information. High: very sensitive data such as credit card numbers, bank accounts or Social Security numbers.</p>
+              <p><strong>Adverse impact.</strong> Low: internal messages, documentation, brainstorming. Mid: official documents or messages that need a lot of editing. High: false statements, denying due process (such as resource, hiring or purchasing decisions), or serious security or legal risk.</p>
+            </div>
+          </details>
+        </div>
+        <div class="card matrix-result" id="matrix-result" aria-live="polite">
+          <h3>Select a box</h3>
+          <p class="muted">Choose a square in the matrix to see the risk level and what you should do.</p>
+        </div>
+      </div>
+
+      <h3 id="risk-examples">Example use cases by risk level</h3>
+      <div class="tablist" role="tablist" aria-label="Risk level examples">
+        <button type="button" role="tab" class="tab" id="tab-low" aria-selected="true" aria-controls="panel-low">Low risk</button>
+        <button type="button" role="tab" class="tab" id="tab-mid" aria-selected="false" aria-controls="panel-mid" tabindex="-1">Mid risk</button>
+        <button type="button" role="tab" class="tab" id="tab-high" aria-selected="false" aria-controls="panel-high" tabindex="-1">High risk</button>
+      </div>
+      <div class="card tabpanel" role="tabpanel" id="panel-low" aria-labelledby="tab-low" tabindex="0">
+        <p><strong>What to do:</strong> Draft freely, then fact-check and edit before any public use.</p>
+        <ul>
+          <li>Drafting messages to staff and trusted partners. Don't paste live email threads into the tool.</li>
+          <li>Outlines and speaker notes that won't be officially released.</li>
+          <li>Learning from a public document.</li>
+          <li>Brainstorming names, getting plain-language explanations, or finding the right word.</li>
+        </ul>
+      </div>
+      <div class="card tabpanel" role="tabpanel" id="panel-mid" aria-labelledby="tab-mid" tabindex="0" hidden>
+        <p><strong>What to do:</strong> Check tone and wording against County style, cite a verifiable source for every fact, and never enter prohibited information.</p>
+        <ul>
+          <li>Memos and public-facing documents. These get a high-risk-level review.</li>
+          <li>RFPs and vendor materials. Keep non-public requirements out of your prompts.</li>
+          <li>Ads and social media posts.</li>
+          <li>Job postings, written in neutral, inclusive language.</li>
+          <li>Images and video for illustration only, never to show historical events, with the citation built in.</li>
+          <li>Translations, checked by a fluent speaker.</li>
+          <li>Presentation slides.</li>
+          <li>Programming. Review and test code before using it, and check it for security holes.</li>
+        </ul>
+      </div>
+      <div class="card tabpanel" role="tabpanel" id="panel-high" aria-labelledby="tab-high" tabindex="0" hidden>
+        <p class="level-high"><strong>What to do:</strong> Generally prohibited unless IT approves. If approved, several people must review the work thoroughly before it is final.</p>
+        <ul>
+          <li>Evaluating applicants, proposals or employees.</li>
+          <li>Sensitive decisions about health plans, bail, convictions or program admission. AI can help with wording, but a person must make the evaluation.</li>
+          <li>Creating voice or audio that copies a real person's voice.</li>
+        </ul>
+        <p><a href="best-practices.html#approval-flow">Check a specific use case with the approval flowchart</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: Tia's prototype (quiz idea: answers point to the right section, out-of-scope answers point to Contact) -->
+  <section class="section section--dark" id="get-started" aria-labelledby="quiz-title">
+    <div class="container">
+      <h2 id="quiz-title">Where do I get started?</h2>
+      <p class="section-intro">Answer five quick questions and we'll point you to the sections that fit you. There are no wrong answers.</p>
+
+      <div class="quiz" id="start-quiz">
+        <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-bar"></span></div>
+
+        <div class="quiz-step">
+          <fieldset>
+            <legend><span class="quiz-count">Question 1 of 5</span><br>How much have you used AI tools?</legend>
+            <div class="options">
+              <div class="option"><input type="radio" name="q1" id="q1a" value="exp-new"><label for="q1a">I've never used one<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q1" id="q1b" value="exp-some"><label for="q1b">I've tried one a few times<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q1" id="q1c" value="exp-lots"><label for="q1c">I use AI regularly<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="quiz-step">
+          <fieldset>
+            <legend><span class="quiz-count">Question 2 of 5</span><br>What do you most want to do?</legend>
+            <div class="options">
+              <div class="option"><input type="radio" name="q2" id="q2a" value="goal-basics"><label for="q2a">Understand what AI is<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q2" id="q2b" value="goal-tools"><label for="q2b">Find out which tools I can use<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q2" id="q2c" value="goal-allowed"><label for="q2c">Check whether something I want to do is allowed<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q2" id="q2d" value="goal-cite"><label for="q2d">Learn how to say I used AI<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q2" id="q2e" value="goal-buy"><label for="q2e">Buy or adopt a new AI system for my department<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q2" id="q2f" value="goal-other"><label for="q2f">Something else<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="quiz-step">
+          <fieldset>
+            <legend><span class="quiz-count">Question 3 of 5</span><br>What kind of information will you work with?</legend>
+            <div class="options">
+              <div class="option"><input type="radio" name="q3" id="q3a" value="data-public"><label for="q3a">Public or general information<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q3" id="q3b" value="data-personal"><label for="q3b">Names, emails or internal business information<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q3" id="q3c" value="data-sensitive"><label for="q3c">Highly sensitive data, such as health, legal, criminal justice or financial records<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q3" id="q3d" value="data-unsure"><label for="q3d">I'm not sure<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="quiz-step">
+          <fieldset>
+            <legend><span class="quiz-count">Question 4 of 5</span><br>Which account would you use?</legend>
+            <div class="options">
+              <div class="option"><input type="radio" name="q4" id="q4a" value="acct-county"><label for="q4a">A County-provided tool, like Microsoft Copilot Chat<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q4" id="q4b" value="acct-personal"><label for="q4b">My personal account<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q4" id="q4c" value="acct-unsure"><label for="q4c">I don't know what I have access to<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="quiz-step">
+          <fieldset>
+            <legend><span class="quiz-count">Question 5 of 5</span><br>What kind of training are you looking for?</legend>
+            <div class="options">
+              <div class="option"><input type="radio" name="q5" id="q5a" value="train-basic"><label for="q5a">The basics<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q5" id="q5b" value="train-adv"><label for="q5b">Advanced skills for power users<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q5" id="q5c" value="train-dept"><label for="q5c">Training specific to my department<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+              <div class="option"><input type="radio" name="q5" id="q5d" value="train-none"><label for="q5d">None right now<span class="material-symbols-rounded check" aria-hidden="true">check_circle</span></label></div>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="btn-row quiz-controls">
+          <button type="button" class="btn btn-secondary" id="quiz-back">Back</button>
+          <button type="button" class="btn btn-primary" id="quiz-next">Next question</button>
+        </div>
+        <div class="quiz-results" id="quiz-results" hidden aria-live="polite"></div>
+        <noscript><p>The quiz needs JavaScript. You can browse the <a href="overview.html">AI Overview</a>, <a href="tools.html">Tools and Resources</a> or <a href="best-practices.html">Best Practices</a> pages, or <a href="contact.html">contact us</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <!-- Shared footer: same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">[FILLER] County AI 101</p>
+          <p>An introduction to using AI safely and responsibly for County work. Guidance changes as AI does, so check back every quarter.</p>
+          <p>Last reviewed: <span class="placeholder">[TO FILL IN: date]</span></p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <p class="footer-title">Pages</p>
+          <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overview.html">AI Overview</a></li>
+        <li><a href="tools.html">Tools and Resources</a></li>
+        <li><a href="best-practices.html">Best Practices</a></li>
+        <li><a href="contact.html">Contact and Help</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer-title">Need help?</p>
+          <p><a href="contact.html">Contact and Help</a></p>
+          <p><a href="index.html#get-started">Where do I get started?</a></p>
+        </div>
+      </div>
+      <p class="footer-bottom">This site is an extension of the [FILLER] County website.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Overview | [FILLER] County AI 101</title>
+  <meta name="description" content="Plain-language AI terms, the rules for County work, a tool comparison and the County's AI principles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Shared header: same on every page. Logo is a placeholder box by design. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-placeholder" role="img" aria-label="Organization logo placeholder">Organization logo</span>
+        <span class="brand-name">[FILLER] County AI 101</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="material-symbols-rounded" aria-hidden="true">menu</span>Menu
+      </button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <div class="container">
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overview.html" aria-current="page">AI Overview</a></li>
+        <li><a href="tools.html">Tools and Resources</a></li>
+        <li><a href="best-practices.html">Best Practices</a></li>
+        <li><a href="contact.html">Contact and Help</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+<main id="main">
+
+  <section class="section hero" aria-labelledby="page-title">
+    <div class="container">
+      <span class="eyebrow">AI Overview</span>
+      <h1 id="page-title">What AI is and how the County uses it</h1>
+      <p class="lead">Start here if you're new to AI. You'll find plain-language definitions, the ground rules for County work, a quick tool comparison and the principles behind it all.</p>
+      <nav aria-label="On this page">
+        <div class="btn-row">
+          <a class="btn btn-secondary" href="#terms">Key terms</a>
+          <a class="btn btn-secondary" href="#rules">Rules for County work</a>
+          <a class="btn btn-secondary" href="#compare">Compare tools</a>
+          <a class="btn btn-secondary" href="#principles">Principles</a>
+          <a class="btn btn-secondary" href="#qa">Questions and answers</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Definitions" (AI, machine learning, algorithm, generative AI, what isn't AI). Neural networks, large language models, chatbots, agentic AI and responsible AI are general plain-language definitions written for this site. -->
+  <section class="section section--gray" id="terms" aria-labelledby="terms-title">
+    <div class="container">
+      <h2 id="terms-title">Key AI terms</h2>
+      <p class="section-intro">You don't need to be technical to use AI well. These eight terms cover most of what you'll hear.</p>
+      <div class="term-grid">
+        <article class="card term">
+          <h3>Artificial intelligence (AI)</h3>
+          <p>Machines doing tasks that usually take human intelligence, like understanding language, spotting patterns or making predictions.</p>
+          <p class="example"><strong>Example:</strong> An email filter that learns which messages are spam.</p>
+        </article>
+        <article class="card term">
+          <h3>Machine learning</h3>
+          <p>A type of AI where a computer learns a task from data instead of following rules a person wrote. It uses algorithms, which are sets of steps for solving a problem.</p>
+          <p class="example"><strong>Example:</strong> A system that learns to sort incoming requests by type after seeing thousands of past ones.</p>
+        </article>
+        <article class="card term">
+          <h3>Neural network</h3>
+          <p>A kind of machine learning loosely modeled on the brain. Layers of connected "nodes" pass information along and adjust as they learn, which makes them good at complex patterns.</p>
+          <p class="example"><strong>Example:</strong> Software that reads handwriting on a scanned form.</p>
+        </article>
+        <article class="card term">
+          <h3>Generative AI</h3>
+          <p>AI that creates new content, such as text, images, audio or video, based on what you ask for.</p>
+          <p class="example"><strong>Example:</strong> Asking a tool to write a first draft of a staff newsletter.</p>
+        </article>
+        <article class="card term">
+          <h3>Large language model (LLM)</h3>
+          <p>A generative AI system trained on huge amounts of text so it can read, summarize and write language. It predicts likely words, so it can sound confident and still be wrong.</p>
+          <p class="example"><strong>Example:</strong> The models behind Copilot, ChatGPT and Claude.</p>
+        </article>
+        <article class="card term">
+          <h3>Chatbot</h3>
+          <p>A program you talk to by typing or speaking. Many chatbots today run on an LLM.</p>
+          <p class="example"><strong>Example:</strong> Asking Microsoft Copilot Chat to explain a policy in plain language.</p>
+        </article>
+        <article class="card term">
+          <h3>Agentic AI</h3>
+          <p>AI that can plan and take several steps on its own to reach a goal, such as searching, filling in forms or sending messages, instead of just answering one question.</p>
+          <p class="example"><strong>Example:</strong> An assistant that finds a meeting time, books a room and drafts the invite for you to approve.</p>
+        </article>
+        <article class="card term">
+          <h3>Responsible AI</h3>
+          <p>Building and using AI in ways that are safe, fair, private, transparent and accountable, with people in charge of the results.</p>
+          <p class="example"><strong>Example:</strong> Fact-checking an AI summary and noting that AI helped draft it. See <a href="#principles">the County's principles</a>.</p>
+        </article>
+      </div>
+      <div class="callout">
+        <p class="callout-title"><span class="material-symbols-rounded" aria-hidden="true">lightbulb</span>What isn't AI?</p>
+        <p>Tools built from rules a person wrote and fully understands, like a tax spreadsheet, aren't AI. A rough test: if you can't write out every rule the system follows, it's probably AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Baseline rules for using generative AI for work" and "Other key points" -->
+  <section class="section" id="rules" aria-labelledby="rules-title">
+    <div class="container">
+      <h2 id="rules-title">Rules for using AI for County work</h2>
+      <p class="section-intro">These rules apply whenever you use generative AI for County work or with County resources.</p>
+      <div class="grid grid--2">
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">lock</span>Keep non-public information out</h3>
+          <p>Your prompts and outputs could be released in a public records request, seen by the vendor or exposed in a breach. Don't enter confidential or personal information unless you're using a County-issued tool.</p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">fact_check</span>Check everything</h3>
+          <p>Review, revise and fact-check AI output against more than one source. You are responsible for whether it's accurate and appropriate.</p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">badge</span>Use a work account</h3>
+          <p>Sign in with your work email or a shared work account so public and personal records stay separate. Use a unique password, not your work device password. You're responsible for any vendor terms you accept.</p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">format_quote</span>Cite AI content</h3>
+          <p>Cite AI-generated images, video and audio, and anything AI wrote entirely. <a href="best-practices.html#disclose">See how to cite AI</a>.</p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">edit_note</span>Record your AI use</h3>
+          <p>Log at least one example of how you use AI through the County's usage form: <span class="placeholder">[TO FILL IN: link to County AI usage form]</span></p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">eco</span>Limit environmental impact</h3>
+          <p>Use a search engine for general questions, write fewer and better prompts, and ask for shorter answers. <a href="best-practices.html#environment">Learn why</a>.</p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">supervisor_account</span>Check with your department</h3>
+          <p>Your manager or department may have extra rules. Ask before you start.</p>
+        </div>
+        <div class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">update</span>Stay current</h3>
+          <p>Review these guidelines every quarter, join AI working groups and complete the available <a href="tools.html#training">training</a>.</p>
+        </div>
+      </div>
+      <p class="muted">Also keep in mind: prompts and outputs must follow records retention rules, even on personal devices. Opt out of data collection and model training where you can (in ChatGPT: Settings, then Data Controls, then "Improve the model for everyone"). Check outputs for copyright problems, since AI-generated content currently can't be copyrighted.</p>
+    </div>
+  </section>
+
+  <!-- Source: [FC] IT department facts (supported tools). Tool strengths are a general, non-County comparison. -->
+  <section class="section section--dark" id="compare" aria-labelledby="compare-title">
+    <div class="container">
+      <h2 id="compare-title">Copilot, ChatGPT and Claude at a glance</h2>
+      <p class="section-intro">All three are AI assistants that can draft, summarize and answer questions. Each has its own strengths. This is a general comparison, not a County ranking.</p>
+      <div class="grid grid--3">
+        <article class="card">
+          <h3>Microsoft Copilot</h3>
+          <p>Works inside the Microsoft tools many of us use every day, like Outlook, Word, Excel and Teams. Good for summarizing meetings and email, drafting documents and working with your files.</p>
+          <p class="muted">Copilot Chat is available now, County-wide. Copilot 365 is in pilot.</p>
+        </article>
+        <article class="card">
+          <h3>ChatGPT</h3>
+          <p>A general-purpose assistant. Good for brainstorming, drafting, explaining topics and working through problems. The Codex feature is designed to help write and review code.</p>
+          <p class="muted">ChatGPT with Codex is in pilot.</p>
+        </article>
+        <article class="card">
+          <h3>Claude</h3>
+          <p>A general-purpose assistant. Good for reading and summarizing long documents, careful writing and editing, and reasoning through complex questions.</p>
+          <p class="muted">Claude is in pilot.</p>
+        </article>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="tools.html#tools-table">See who can use each tool</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: [FC] high-level guidelines merged with Source 2, San José AI Principles (eight principles), and the principles in Source 1, San José Generative AI Guidelines. "Human-in-the-Loop" and "Human-centered design" are combined; Source 1's "Accuracy" and "Beneficial" are folded into Effectiveness. -->
+  <section class="section" id="principles" aria-labelledby="principles-title">
+    <div class="container">
+      <h2 id="principles-title">The County's AI principles</h2>
+      <p class="section-intro">These eight principles guide every AI decision at the County. Use this list as a directory: find the principles that fit your role and follow the links.</p>
+      <div class="grid grid--2">
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">person_check</span>1. Human-in-the-loop</h3>
+          <p>A person always reviews AI output and makes the final call. AI systems are designed with people in mind, and their effect on the public is checked.</p>
+          <p class="muted"><strong>For:</strong> everyone, plus teams designing public services.</p>
+          <p><a href="best-practices.html#human-loop">Keeping a human in the loop</a> · <a href="best-practices.html#check-verify">Check and verify</a></p>
+        </article>
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">shield</span>2. Security and safety</h3>
+          <p>Protect County systems and data from misuse, including AI-generated fakes. AI makes phishing and deepfakes more convincing, so stay alert.</p>
+          <p class="muted"><strong>For:</strong> everyone, especially staff who handle systems or vendor tools.</p>
+          <p><a href="best-practices.html#security">Security and privacy</a> · <a href="tools.html#review-framework">AI Review Framework</a></p>
+        </article>
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">visibility_off</span>3. Privacy</h3>
+          <p>Only enter information that's ready to be made public. Remove any unexpected personal data from AI output before you share it.</p>
+          <p class="muted"><strong>For:</strong> anyone who works with resident, employee or case information.</p>
+          <p><a href="index.html#risk-matrix">Risk matrix</a> · <a href="best-practices.html#security">Security and privacy</a></p>
+        </article>
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">campaign</span>4. Transparency</h3>
+          <p>Be open when you've used AI, usually by citing it. For County AI systems, the public should know what each one does, what data it uses and which policies govern it.</p>
+          <p class="muted"><strong>For:</strong> anyone publishing content, and departments launching AI systems.</p>
+          <p><a href="best-practices.html#disclose">How to disclose and cite AI</a></p>
+        </article>
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">balance</span>5. Equity</h3>
+          <p>AI can repeat past biases about race, sex, gender identity, ability and more. Watch for stereotypes and correct them so outcomes stay fair.</p>
+          <p class="muted"><strong>For:</strong> anyone writing public content, job postings or anything that affects residents.</p>
+          <p><a href="best-practices.html#ethics">Ethics</a> · <a href="best-practices.html#check-verify">Practice spotting bias</a></p>
+        </article>
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">gavel</span>6. Accountability</h3>
+          <p>You are responsible for any AI content you use. Match your level of caution to the risk. Clear roles and human oversight keep AI use within the law.</p>
+          <p class="muted"><strong>For:</strong> everyone, and managers who approve AI use.</p>
+          <p><a href="best-practices.html#approval-flow">Will this use case be approved?</a></p>
+        </article>
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">task_alt</span>7. Effectiveness</h3>
+          <p>Use AI where it actually improves services or saves time, and make sure results are accurate and dependable. AI can use outdated data and can't promise accuracy, so fact-check.</p>
+          <p class="muted"><strong>For:</strong> anyone deciding whether AI is the right tool for a task.</p>
+          <p><a href="tools.html#tools-table">Approved tools</a> · <a href="#qa">Example use cases</a></p>
+        </article>
+        <article class="card card--gray">
+          <h3><span class="material-symbols-rounded card-icon" aria-hidden="true">school</span>8. Workforce empowerment</h3>
+          <p>Staff get the education, training and support they need to use AI with confidence.</p>
+          <p class="muted"><strong>For:</strong> everyone, at every skill level.</p>
+          <p><a href="tools.html#training">Training plan</a> · <a href="contact.html">Get help</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source: San José Generative AI Guidelines, "Example use cases by risk level"; [FC] IT department facts (discouraged uses, line-of-business applications). Department-specific examples are labeled. -->
+  <section class="section section--gray" id="qa" aria-labelledby="qa-title">
+    <div class="container">
+      <h2 id="qa-title">Questions and answers</h2>
+      <p class="section-intro">Common questions about everyday AI use. Examples that apply to one department are labeled.</p>
+      <div class="accordion">
+        <details>
+          <summary>Can I use AI to summarize a long public report?</summary>
+          <div class="answer"><p>Yes. Learning from a public document is low risk. Use a County-approved tool and check the summary against the report before you share it.</p></div>
+        </details>
+        <details>
+          <summary>Can I paste an email thread from a resident into an AI tool to draft my reply?</summary>
+          <div class="answer"><p>Don't paste live email threads. They often include names, contact details and other personal information. Instead, describe the situation in general terms and ask for a draft, then add the details yourself.</p></div>
+        </details>
+        <details>
+          <summary>Can AI help me write a job posting?</summary>
+          <div class="answer"><p>Yes, but it's mid risk. Ask for neutral, inclusive language, then review the draft for biased or exclusive wording before posting.</p></div>
+        </details>
+        <details>
+          <summary>Can AI help me decide which applicants to interview?</summary>
+          <div class="answer"><p>No, not without IT approval. Evaluating applicants, proposals or employees is high risk. AI can help with wording, but a person must make the evaluation.</p></div>
+        </details>
+        <details>
+          <summary>Can I use AI to translate a flyer for residents?</summary>
+          <div class="answer"><p>Yes, if a fluent speaker checks the translation before it goes out. If no one has checked it, say in the translated text that AI made it and it may contain errors.</p></div>
+        </details>
+        <details>
+          <summary>Can AI help me write code or a spreadsheet formula?</summary>
+          <div class="answer"><p>Yes. Programming is mid risk. Review and test anything AI writes before you use it, and check it for security holes.</p></div>
+        </details>
+        <details>
+          <summary>Do I need to tell anyone I used AI?</summary>
+          <div class="answer"><p>Yes. If you use AI, disclose it. <a href="best-practices.html#disclose">See citation examples</a>. Also log your use in the County usage form: <span class="placeholder">[TO FILL IN: link to usage form]</span></p></div>
+        </details>
+        <details>
+          <summary><span><span class="dept-label">Department-specific: Courts and legal</span>Can I use a general AI tool to transcribe a hearing or review a legal file?</span></summary>
+          <div class="answer"><p>No. Judicial and legal information is sensitive, and general AI tools are discouraged for it. The County runs approved line-of-business applications for Court Transcription and for the Prosecutor's Office. Ask your supervisor or IT how to access them. <span class="placeholder">[TO FILL IN: how staff request access to these applications]</span></p></div>
+        </details>
+        <details>
+          <summary><span><span class="dept-label">Department-specific: Health and Human Services</span>Can I use AI with client health records?</span></summary>
+          <div class="answer"><p>Not in general AI tools. Health information protected by HIPAA is on the County's discouraged list. The County supports an approved HHS Call Center application. Contact IT before using AI with any client data.</p></div>
+        </details>
+        <details>
+          <summary><span><span class="dept-label">Department-specific: Sheriff's Office</span>Can I use AI on criminal justice information?</span></summary>
+          <div class="answer"><p>Not in general AI tools. CJIS data is on the County's discouraged list. The County supports an approved Sheriff's Office application. Contact IT for anything beyond that.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <!-- Shared footer: same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">[FILLER] County AI 101</p>
+          <p>An introduction to using AI safely and responsibly for County work. Guidance changes as AI does, so check back every quarter.</p>
+          <p>Last reviewed: <span class="placeholder">[TO FILL IN: date]</span></p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <p class="footer-title">Pages</p>
+          <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overview.html">AI Overview</a></li>
+        <li><a href="tools.html">Tools and Resources</a></li>
+        <li><a href="best-practices.html">Best Practices</a></li>
+        <li><a href="contact.html">Contact and Help</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="footer-title">Need help?</p>
+          <p><a href="contact.html">Contact and Help</a></p>
+          <p><a href="index.html#get-started">Where do I get started?</a></p>
+        </div>
+      </div>
+      <p class="footer-bottom">This site is an extension of the [FILLER] County website.</p>
+    </div>
+  </footer>
+</body>
+</html>
